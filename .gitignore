@@ -1,0 +1,32 @@
+# ===== Vivado build / project tự sinh (recreatable, KHÔNG push) =====
+vivado/unified_sim/
+vivado/pqc_soc/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+*.xpr
+*.jou
+*.log
+*.str
+*.pb
+*.rpt
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.xsa
+*.hwh
+.Xil/
+.hbs/
+
+# ===== Python cache =====
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
