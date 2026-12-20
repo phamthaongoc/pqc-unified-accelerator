@@ -139,5 +139,5 @@ module tb_pqc_verify_axi;
         $finish;
     end
 
-    initial begin #(CLK*500000000); $display("HARD TIMEOUT"); $finish; end
+    initial begin #(64'd5000000000); $display("HARD TIMEOUT"); $finish; end
 endmodule

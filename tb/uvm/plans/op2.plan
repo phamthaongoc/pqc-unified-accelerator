@@ -1,0 +1,13 @@
+# Kyber Decrypt: compare recovered 32-byte message, as in legacy AXI test.
+SELECT 2
+LOAD 0 ../ctrl/vectors/dec_s_hat_0.hex
+LOAD 1 ../ctrl/vectors/dec_s_hat_1.hex
+LOAD 2 ../ctrl/vectors/dec_s_hat_2.hex
+LOAD 3 ../ctrl/vectors/dec_u_0.hex
+LOAD 4 ../ctrl/vectors/dec_u_1.hex
+LOAD 5 ../ctrl/vectors/dec_u_2.hex
+LOAD 6 ../ctrl/vectors/dec_v.hex
+START 2
+POLL 5000000
+STATUS 2 2
+MESSAGE 9 ../ctrl/vectors/dec_expected_msg.hex

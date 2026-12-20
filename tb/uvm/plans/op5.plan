@@ -1,0 +1,25 @@
+# Dilithium Verify: valid signature must be accepted.
+SELECT 5
+LOAD 0 ../ctrl/vectors/ver_z_0.hex
+LOAD 1 ../ctrl/vectors/ver_z_1.hex
+LOAD 2 ../ctrl/vectors/ver_z_2.hex
+LOAD 3 ../ctrl/vectors/ver_z_3.hex
+LOAD 4 ../ctrl/vectors/ver_z_4.hex
+LOAD 5 ../ctrl/vectors/ver_t1d_0.hex
+LOAD 6 ../ctrl/vectors/ver_t1d_1.hex
+LOAD 7 ../ctrl/vectors/ver_t1d_2.hex
+LOAD 8 ../ctrl/vectors/ver_t1d_3.hex
+LOAD 9 ../ctrl/vectors/ver_t1d_4.hex
+LOAD 10 ../ctrl/vectors/ver_t1d_5.hex
+LOAD 17 ../ctrl/vectors/ver_h_0.hex
+LOAD 18 ../ctrl/vectors/ver_h_1.hex
+LOAD 19 ../ctrl/vectors/ver_h_2.hex
+LOAD 20 ../ctrl/vectors/ver_h_3.hex
+LOAD 21 ../ctrl/vectors/ver_h_4.hex
+LOAD 22 ../ctrl/vectors/ver_h_5.hex
+SEED 0 8 ../ctrl/vectors/ver_rho.hex
+SEED 8 16 ../ctrl/vectors/ver_mu.hex
+SEED 24 12 ../ctrl/vectors/ver_ctilde.hex
+START 5
+POLL 5000000
+STATUS 6 6

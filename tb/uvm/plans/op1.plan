@@ -1,0 +1,15 @@
+# Kyber Encrypt.
+SELECT 1
+LOAD 16 ../ctrl/vectors/enc_t_hat_0.hex
+LOAD 17 ../ctrl/vectors/enc_t_hat_1.hex
+LOAD 18 ../ctrl/vectors/enc_t_hat_2.hex
+LOAD 24 ../ctrl/vectors/enc_msg_poly.hex
+SEED 0 8 ../ctrl/vectors/enc_rho.hex
+SEED 8 8 ../ctrl/vectors/enc_rseed.hex
+START 1
+POLL 5000000
+STATUS 2 2
+CHECK 20 ../ctrl/vectors/enc_expected_u_0.hex
+CHECK 21 ../ctrl/vectors/enc_expected_u_1.hex
+CHECK 22 ../ctrl/vectors/enc_expected_u_2.hex
+CHECK 23 ../ctrl/vectors/enc_expected_v.hex

@@ -1,0 +1,1667 @@
+\documentclass[12pt,a4paper]{report}
+
+% ================= FONT =================
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx}
+\usepackage{float}
+\usepackage{xltabular}
+% ================= BIBLIOGRAPHY =================
+% \usepackage[backend=biber,style=ieee]{biblatex}
+% \addbibresource{references.bib}
+
+% ================= GEOMETRY =================
+\usepackage{geometry}
+\geometry{
+    top=2.54cm,
+    bottom=2.54cm,
+    left=2.54cm,
+    right=2.54cm
+}
+
+\renewcommand{\thesection}{\arabic{section}}
+% ================= TABLE AUTO WRAP / ALIGN =================
+\usepackage{tabularx}
+\usepackage{ragged2e}
+
+\newcolumntype{Y}{>{\setlength{\parindent}{0pt}\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\setlength{\parindent}{0pt}\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\setlength{\parindent}{0pt}\centering\arraybackslash}m{#1}}
+\newcolumntype{J}[1]{>{\setlength{\parindent}{0pt}\justifying\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ================= SPACING =================
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1.25cm}
+
+% ================= MATH =================
+\usepackage{amsmath,amssymb,amsthm}
+
+
+% ================= TABLE =================
+\usepackage{array}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+% ================= GRAPHICS =================
+\usepackage{graphicx}
+
+% ================= HEADER FOOTER =================
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\setlength{\headheight}{29pt}
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{%
+\begin{tabular}{rl}
+\IfFileExists{hcmut.png}{\includegraphics[width=8mm]{hcmut.png}}{\fbox{HCMUT}} &
+\begin{tabular}{l}
+{Trường Đại học Bách khoa - ĐHQG TP.HCM}\\
+{Khoa Khoa học và Kỹ thuật Máy tính}
+\end{tabular}
+\end{tabular}
+}
+
+\fancyfoot[L]{\fontsize{10pt}{12pt}\selectfont Đồ án chuyên ngành Kỹ thuật Máy tính}
+\fancyfoot[R]{\fontsize{10pt}{12pt}\selectfont Trang \thepage/\pageref{LastPage}}
+
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ================= SECTION FORMAT =================
+\usepackage{titlesec}
+\usepackage{indentfirst} % Thụt đầu dòng đoạn đầu tiên sau tiêu đề mục
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\titleformat{\section}
+{\bfseries\fontsize{14pt}{16pt}\selectfont}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\bfseries\fontsize{13pt}{15pt}\selectfont}
+{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\bfseries\fontsize{13pt}{15pt}\selectfont}
+{\thesubsubsection}{1em}{}
+
+% ================= CAPTION =================
+\usepackage{caption}
+\captionsetup{font=small}
+
+% ================= HYPERLINK =================
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+
+% ================= CUSTOM COMMAND =================
+\newcommand{\figplaceholder}[2]{%
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \begin{minipage}[c][5cm][c]{0.86\textwidth}
+        \centering
+        \textbf{#1}\\[0.2cm]
+        \small #2
+        \end{minipage}
+    }
+    \caption{#1}
+\end{figure}
+}
+
+% ================= DOCUMENT =================
+% ================= TIKZ DIAGRAMS =================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+
+% ===== Style sơ đồ: ĐEN TRẮNG thuần (không màu) =====
+\tikzset{
+  bwbox/.style  = {draw=black, fill=white, align=center, inner sep=4pt, font=\small},
+  bwblk/.style  = {draw=black, fill=white, align=center, inner sep=5pt, font=\small,
+                   minimum height=8mm},
+  bwcont/.style = {draw=black, dashed, rounded corners=2pt, inner sep=6pt},
+  bwstate/.style= {draw=black, fill=white, rounded corners=3pt, align=center,
+                   inner sep=3pt, font=\scriptsize, minimum width=15mm, minimum height=10mm},
+  % --- sơ đồ kiến trúc chi tiết (đen trắng) ---
+  mod/.style    = {draw=black, fill=white, align=center, font=\scriptsize, inner sep=3pt},
+  grp/.style    = {draw=black, fill=white, rounded corners=2pt, align=center,
+                   font=\scriptsize, inner sep=4pt},
+  sh/.style     = {line width=1.1pt},   % Dùng chung: nét đậm
+  ky/.style     = {dashed},             % Kyber: nét đứt
+  di/.style     = {dash dot},           % Dilithium: nét gạch-chấm
+  dat/.style    = {-{Latex[length=2mm]}, line width=0.9pt},   % luồng dữ liệu
+  ctl/.style    = {-{Latex[length=1.6mm]}, dotted},           % luồng điều khiển
+}
+
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% ================= DOCUMENT =================
+\begin{document}
+
+% ================= TITLE PAGE =================
+\begin{titlepage}
+\begin{center}
+\vfill
+
+\textbf{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH}\\
+\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\
+\textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}\\
+
+\rule{8cm}{0.4pt} \\[0.9cm]
+
+\IfFileExists{hcmut.png}{\includegraphics[width=0.28\textwidth]{hcmut.png}}{\fbox{\Large HCMUT}}\\[0.4cm]
+
+\textbf{\Large BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH}\\[0.15cm]
+\textbf{\large KỸ THUẬT MÁY TÍNH}\\[0.5cm]
+
+\hrule
+\vspace{0.35cm}
+
+{\Large \textbf{\textit{Đề tài:}}}\\[0.25cm]
+
+{\Large \textbf{Bộ tăng tốc phần cứng hợp nhất cho mật mã}}\\[0.12cm]
+{\Large \textbf{hậu lượng tử Kyber và Dilithium trên FPGA}}\\[0.35cm]
+{\large \textit{Unified Kyber + Dilithium Post-Quantum}}\\[0.08cm]
+{\large \textit{Cryptography Accelerator on FPGA}}\\[0.55cm]
+
+\hrule
+\vspace{0.7cm}
+
+\large\textbf{Nhóm: 02 - Học kì: 251}\\[0.15cm]
+\large\textbf{GVHD: PGS. TS. Phạm Quốc Cường}\\[0.55cm]
+
+\large\textbf{Sinh viên thực hiện:}\\[0.3cm]
+
+\begin{center}
+\begin{tabular}{|
+>{\centering\arraybackslash}m{1cm}|
+>{\raggedright\arraybackslash}m{5.2cm}|
+>{\centering\arraybackslash}m{2.6cm}|
+>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\rowcolor[HTML]{C0C0C0}
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Lớp} \\
+\hline
+1 & Nguyễn Thị Kim Anh & 2310123 & TN02 \\ \hline
+2 & Phạm Thảo Ngọc & 2312318 & TN02 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+\textit{TP. Hồ Chí Minh, tháng 12 năm 2026}
+
+\end{center}
+\end{titlepage}
+
+% ================= PRELIMINARY PAGES =================
+\pagenumbering{roman}
+
+% ----------------- LỜI CẢM ƠN -----------------
+\section*{Lời cảm ơn}
+\addcontentsline{toc}{section}{Lời cảm ơn}
+
+Nhóm thực hiện xin gửi lời cảm ơn chân thành đến PGS. TS. Phạm Quốc Cường đã
+tận tình hướng dẫn, định hướng và góp ý trong suốt quá trình thực hiện đồ án.
+Nhóm cũng cảm ơn quý thầy cô Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học
+Bách khoa -- ĐHQG TP.HCM đã tạo điều kiện về kiến thức và cơ sở vật chất để nhóm
+hoàn thành đề tài này.
+
+\textit{[Nhóm có thể bổ sung lời cảm ơn cá nhân tại đây.]}
+
+% ----------------- TÓM TẮT -----------------
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+
+Sự phát triển của máy tính lượng tử đặt ra nguy cơ trực tiếp đối với các hệ mật
+khóa công khai truyền thống như RSA và ECC. Trước bối cảnh đó, Viện Tiêu chuẩn và
+Công nghệ Quốc gia Hoa Kỳ (NIST) đã chuẩn hóa các thuật toán mật mã hậu lượng tử,
+trong đó \textbf{ML-KEM (Kyber, FIPS 203)} dùng cho trao đổi khóa và
+\textbf{ML-DSA (Dilithium, FIPS 204)} dùng cho chữ ký số. Hai thuật toán này đều
+dựa trên lý thuyết lưới và chia sẻ nhiều thành phần tính toán chung, tiêu biểu là
+biến đổi số-lý thuyết (NTT) và họ hàm băm SHA-3/SHAKE.
+
+Đồ án này thiết kế và hiện thực một \textbf{bộ tăng tốc phần cứng hợp nhất} trên
+FPGA, hỗ trợ đầy đủ sáu thao tác của cả hai thuật toán (Kyber KeyGen/Encrypt/Decrypt
+và Dilithium KeyGen/Sign/Verify) trên cùng một đường dữ liệu dùng chung khối NTT và
+khối SHAKE nhằm tiết kiệm tài nguyên phần cứng. Hệ thống được điều khiển qua giao
+tiếp AXI4-Lite từ bộ xử lý ARM trên nền Zynq UltraScale+ MPSoC, hướng tới bo mạch
+đích Xilinx Kria KV260. Toàn bộ sáu thao tác đã được kiểm chứng \textit{bit-exact}
+so với mô hình chuẩn pq-crystals thông qua mô phỏng, đồng thời đề tài cung cấp
+block design và driver PYNQ phục vụ triển khai lên bo mạch thực.
+
+\textbf{Từ khóa:} mật mã hậu lượng tử, Kyber (ML-KEM), Dilithium (ML-DSA), NTT,
+SHAKE, FPGA, AXI4-Lite, Kria KV260.
+
+% ----------------- MỤC LỤC & DANH MỤC -----------------
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+
+% ================= BODY =================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+% CHƯƠNG 1
+% =====================================================================
+\section{Giới thiệu}
+
+\subsection{Đặt vấn đề}
+
+Các hệ mật khóa công khai được sử dụng rộng rãi hiện nay như RSA và mật mã trên
+đường cong elliptic (ECC) dựa trên độ khó của bài toán phân tích thừa số nguyên
+lớn và bài toán logarit rời rạc. Năm 1994, Peter Shor đã chứng minh rằng một máy
+tính lượng tử quy mô đủ lớn có thể giải các bài toán này trong thời gian đa thức,
+qua đó phá vỡ nền tảng an toàn của hầu hết hạ tầng khóa công khai đang vận hành.
+Mặc dù máy tính lượng tử thực dụng chưa xuất hiện, nguy cơ ``\textit{thu thập
+ngay, giải mã sau}'' (\textit{harvest now, decrypt later}) -- tức đối thủ lưu trữ
+dữ liệu mã hóa hôm nay để giải mã khi có máy tính lượng tử -- khiến việc chuyển
+đổi sang mật mã an toàn trước lượng tử trở nên cấp thiết.
+
+Trước thực trạng đó, Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ (NIST) đã triển
+khai tiến trình chuẩn hóa mật mã hậu lượng tử (Post-Quantum Cryptography -- PQC).
+Năm 2024, NIST công bố các chuẩn chính thức, trong đó \textbf{ML-KEM} (dựa trên
+CRYSTALS-Kyber, FIPS 203) đảm nhận cơ chế đóng gói khóa (KEM) và \textbf{ML-DSA}
+(dựa trên CRYSTALS-Dilithium, FIPS 204) đảm nhận chữ ký số. Cả hai thuật toán đều
+thuộc họ mật mã dựa trên lưới (lattice-based), với độ an toàn đặt trên các bài toán
+Module-LWE và Module-SIS được tin là khó đối với cả máy tính cổ điển lẫn lượng tử.
+
+Một đặc điểm quan trọng là hai thuật toán này chia sẻ phần lớn khối tính toán nền
+tảng. Chúng cùng thao tác trên các đa thức thuộc vành $\mathbb{Z}_q[x]/(x^{256}+1)$
+và đều tăng tốc phép nhân đa thức bằng \textbf{biến đổi số-lý thuyết (NTT)}; đồng
+thời cùng sử dụng họ hàm băm \textbf{SHA-3/SHAKE} (hoán vị Keccak) để sinh chuỗi
+giả ngẫu nhiên và lấy mẫu các đa thức. Sự tương đồng này mở ra khả năng dùng chung
+tài nguyên phần cứng khi hiện thực đồng thời cả hai thuật toán.
+
+Trên các thiết bị biên (edge, IoT) có tài nguyên và năng lượng hạn chế, việc thực
+thi PQC hoàn toàn bằng phần mềm thường chậm và tiêu tốn năng lượng, đặc biệt ở các
+phép toán NTT và băm Keccak. Do đó, tăng tốc phần cứng bằng FPGA là hướng tiếp cận
+phù hợp để đạt hiệu năng cao với mức tiêu thụ tài nguyên hợp lý. Tuy nhiên, phần
+lớn các công trình hiện có chỉ tăng tốc riêng lẻ Kyber \textit{hoặc} Dilithium.
+Trong khi đó, một hệ thống bảo mật hoàn chỉnh -- ví dụ quá trình bắt tay TLS -- cần
+đồng thời cả cơ chế trao đổi khóa lẫn chữ ký số. Việc hiện thực hai lõi độc lập dẫn
+đến lãng phí tài nguyên do lặp lại các khối NTT và Keccak vốn chiếm tỉ trọng lớn.
+
+Xuất phát từ nhận định trên, đồ án đề xuất một \textbf{bộ tăng tốc phần cứng hợp
+nhất} cho cả Kyber và Dilithium, trong đó khối NTT và khối SHAKE được thiết kế dùng
+chung cho hai thuật toán và được lựa chọn chế độ hoạt động bằng một tín hiệu
+\texttt{mode}. Cách tiếp cận này hướng tới mục tiêu giảm tài nguyên phần cứng so
+với phương án hai lõi riêng biệt, trong khi vẫn hỗ trợ đầy đủ sáu thao tác mật mã
+cần thiết.
+
+\subsection{Mục tiêu đề tài}
+
+Mục tiêu tổng quát của đồ án là thiết kế, hiện thực và kiểm chứng một kiến trúc
+phần cứng hợp nhất tăng tốc hai thuật toán mật mã hậu lượng tử Kyber và Dilithium
+trên nền FPGA. Các mục tiêu cụ thể bao gồm:
+
+\begin{itemize}
+    \item Nghiên cứu hai thuật toán ML-KEM (Kyber) và ML-DSA (Dilithium), phân
+    tích và xác định các khối tính toán có thể dùng chung giữa hai thuật toán.
+    \item Thiết kế khối \textbf{NTT hợp nhất} có khả năng xử lý cả hai trường số
+    nguyên tố $q = 3329$ (Kyber) và $q = 8380417$ (Dilithium), cùng khối
+    \textbf{Keccak/SHAKE} dùng chung cho các tác vụ lấy mẫu.
+    \item Xây dựng lõi tăng tốc hỗ trợ đầy đủ \textbf{sáu thao tác} (Kyber
+    KeyGen/Encrypt/Decrypt và Dilithium KeyGen/Sign/Verify), được điều khiển bằng
+    các máy trạng thái (FSM).
+    \item Kiểm chứng tính đúng đắn của thiết kế ở mức \textit{bit-exact} so với mô
+    hình chuẩn (golden model) tham chiếu từ bộ pq-crystals.
+    \item Tích hợp giao tiếp \textbf{AXI4-Lite}, dựng block design trên Vivado và
+    xây dựng driver PYNQ để bộ xử lý điều khiển lõi tăng tốc.
+    \item Đánh giá tài nguyên phần cứng và hiệu năng của thiết kế trên bo mạch
+    Xilinx Kria KV260.
+\end{itemize}
+
+\subsection{Phạm vi và giới hạn}
+
+Phạm vi thực hiện của đồ án được giới hạn như sau:
+
+\begin{itemize}
+    \item \textbf{Mức tham số:} đề tài tập trung vào \textbf{Kyber-768}
+    (ML-KEM-768) và \textbf{Dilithium-3} (ML-DSA-65) -- hai mức bảo mật thông dụng,
+    cân bằng giữa độ an toàn và chi phí phần cứng.
+    \item \textbf{Giao tiếp:} lõi tăng tốc giao tiếp với bộ xử lý ARM Cortex-A53
+    (Processing System) qua chuẩn \textbf{AXI4-Lite}; lựa chọn thao tác thông qua
+    thanh ghi điều khiển.
+    \item \textbf{Kiểm thử:} tính đúng đắn chức năng được kiểm chứng bằng mô phỏng
+    (Icarus Verilog) đối chiếu \textit{bit-exact} với mô hình chuẩn pq-crystals.
+    \item \textbf{Nền tảng đích:} bo mạch Xilinx \textbf{Kria KV260}
+    (\texttt{xck26}), phương án dự phòng là ZCU106 (\texttt{xczu7ev}).
+    \item \textbf{Giới hạn:} tại thời điểm viết báo cáo, phần kiểm chứng chức năng
+    qua mô phỏng và thiết kế block design đã hoàn tất; quá trình tổng hợp thực tế
+    trên bo mạch nhằm thu thập số liệu tài nguyên (LUT/FF/DSP/BRAM) và tần số hoạt
+    động tối đa ($F_{max}$) đang được tiến hành và sẽ được trình bày bổ sung.
+\end{itemize}
+
+\subsection{Bố cục báo cáo}
+
+Phần còn lại của báo cáo được tổ chức như sau:
+
+\begin{itemize}
+    \item \textbf{Chương 2 -- Cơ sở lý thuyết:} trình bày tổng quan về mật mã hậu
+    lượng tử, chi tiết hai thuật toán ML-KEM và ML-DSA, biến đổi NTT và số học đa
+    thức, họ hàm băm SHA-3/SHAKE, nền tảng FPGA cùng giao tiếp AXI4-Lite, và khảo
+    sát các công trình liên quan.
+    \item \textbf{Chương 3 -- Thiết kế kiến trúc hệ thống:} mô tả kiến trúc tổng
+    thể, ý tưởng hợp nhất và đường dữ liệu dùng chung, sơ đồ thanh ghi AXI4-Lite,
+    cùng khối điều khiển và các máy trạng thái.
+    \item \textbf{Chương 4 -- Hiện thực các khối:} trình bày chi tiết hiện thực của
+    khối Keccak/SHAKE, khối lấy mẫu đa thức, khối NTT hợp nhất, khối số học đa thức
+    và mã hóa/giải mã, cùng việc tích hợp lõi và driver PYNQ.
+    \item \textbf{Chương 5 -- Mô phỏng, kiểm thử và đánh giá:} trình bày phương
+    pháp kiểm thử (testbench định hướng và UVM), kết quả mô phỏng chức năng của
+    sáu thao tác, và đánh giá.
+    \item \textbf{Chương 6 -- Kết luận:} tổng kết các kết quả đạt được, nêu hạn chế
+    và đề xuất hướng phát triển.
+\end{itemize}
+
+\newpage
+% =====================================================================
+% CHƯƠNG 2
+% =====================================================================
+\section{Cơ sở lý thuyết}
+
+\subsection{Tổng quan về mật mã hậu lượng tử}
+
+Mật mã hậu lượng tử (Post-Quantum Cryptography -- PQC) là lớp các thuật toán mật mã
+khóa công khai được thiết kế để an toàn trước cả máy tính cổ điển lẫn máy tính lượng
+tử. Khác với giải pháp phân phối khóa lượng tử (vốn cần hạ tầng vật lý đặc thù), PQC
+chỉ dựa trên các bài toán toán học khó và có thể triển khai trên hạ tầng số hiện có.
+Quá trình chuẩn hóa của NIST xem xét bốn họ chính: mật mã dựa trên \textit{lưới}
+(lattice-based), dựa trên \textit{hàm băm} (hash-based), dựa trên \textit{mã sửa sai}
+(code-based) và dựa trên \textit{đa thức nhiều biến} (multivariate). Trong đó, họ dựa
+trên lưới được lựa chọn làm nền tảng cho các chuẩn chính nhờ cân bằng tốt giữa độ an
+toàn, kích thước khóa/chữ ký và hiệu năng.
+
+Độ an toàn của các thuật toán dựa trên lưới đặt trên hai bài toán được tin là khó:
+\textit{Learning With Errors} (LWE) và \textit{Short Integer Solution} (SIS), cùng các
+biến thể trên vành và trên module là \textit{Module-LWE} (MLWE) và \textit{Module-SIS}
+(MSIS). Việc sử dụng cấu trúc module cho phép điều chỉnh mức an toàn một cách linh hoạt
+bằng cách thay đổi số chiều của module, trong khi vẫn giữ nguyên các khối tính toán cơ
+sở. Hai thuật toán được chuẩn hóa và là đối tượng của đồ án -- \textbf{ML-KEM} (dựa trên
+Kyber, FIPS 203) \cite{fips203} và \textbf{ML-DSA} (dựa trên Dilithium, FIPS 204)
+\cite{fips204} -- đều thuộc họ này và cùng thao tác trên đa thức thuộc vành
+$R_q = \mathbb{Z}_q[x]/(x^{n}+1)$ với $n = 256$. Chính sự tương đồng về cấu trúc toán
+học này là cơ sở để thiết kế một bộ tăng tốc dùng chung phần cứng cho cả hai thuật toán.
+
+\subsection{Thuật toán ML-KEM (Kyber)}
+
+ML-KEM là một cơ chế đóng gói khóa (Key Encapsulation Mechanism -- KEM) đạt mức an toàn
+IND-CCA2, được xây dựng từ một sơ đồ mã hóa khóa công khai (K-PKE) đạt IND-CPA kết hợp
+với biến đổi Fujisaki--Okamoto. Thuật toán thao tác trên vành $R_q$ với $n = 256$,
+$q = 3329$, và tổ chức các đa thức thành vector/ma trận có kích thước module $k$. Đồ án
+chọn mức \textbf{Kyber-768} ($k = 3$, tương ứng mức an toàn NIST cấp 3).
+
+ML-KEM gồm ba thao tác, cũng chính là ba thao tác được hiện thực trong đồ án:
+
+\begin{itemize}
+    \item \textbf{KeyGen:} sinh ma trận công khai $\mathbf{A} \in R_q^{k\times k}$ từ một
+    hạt giống thông qua hàm mở rộng (XOF); lấy mẫu vector bí mật $\mathbf{s}$ và vector
+    nhiễu $\mathbf{e}$ theo phân bố nhị thức tâm (CBD); tính khóa công khai
+    \[
+        \mathbf{t} = \mathbf{A}\,\mathbf{s} + \mathbf{e}.
+    \]
+    \item \textbf{Encrypt (đóng gói):} với thông điệp/khóa $m$, lấy mẫu vector ngẫu nhiên
+    $\mathbf{r}$ và các nhiễu $\mathbf{e}_1, e_2$, tính bản mã nén
+    \[
+        \mathbf{u} = \mathbf{A}^{\mathsf{T}}\mathbf{r} + \mathbf{e}_1, \qquad
+        v = \mathbf{t}^{\mathsf{T}}\mathbf{r} + e_2 + \mathrm{Decompress}(m).
+    \]
+    \item \textbf{Decrypt (mở gói):} dùng khóa bí mật $\mathbf{s}$ khôi phục thông điệp qua
+    $m' = \mathrm{Compress}\!\left(v - \mathbf{s}^{\mathsf{T}}\mathbf{u}\right)$; nhiễu đủ
+    nhỏ bảo đảm $m' = m$.
+\end{itemize}
+
+Các phép toán nặng nhất là nhân ma trận--vector đa thức (tăng tốc bằng NTT) và các thao
+tác lấy mẫu (dựa trên SHAKE). Bảng~\ref{tab:kyber-params} tóm tắt tham số của Kyber-768.
+
+\begin{table}[H]
+\centering
+\caption{Tham số của Kyber-768 (ML-KEM-768).}
+\label{tab:kyber-params}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Giá trị} \\
+\hline
+$n$          & Bậc đa thức                 & 256 \\
+\hline
+$q$          & Modulus nguyên tố           & 3329 (12-bit) \\
+\hline
+$k$          & Kích thước module           & 3 \\
+\hline
+$\eta_1,\eta_2$ & Tham số phân bố CBD      & 2, 2 \\
+\hline
+$d_u, d_v$   & Số bit nén bản mã           & 10, 4 \\
+\hline
+-            & Mức an toàn NIST            & Cấp 3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Thuật toán ML-DSA (Dilithium)}
+
+ML-DSA là một sơ đồ chữ ký số đạt mức an toàn EUF-CMA, xây dựng theo mô hình
+Fiat--Shamir với cơ chế ``\textit{loại bỏ}'' (Fiat--Shamir with Aborts). Thuật toán cũng
+thao tác trên vành $R_q$ với $n = 256$ nhưng dùng modulus lớn hơn nhiều,
+$q = 8380417$ (23-bit), và module kích thước $(k, l)$. Đồ án chọn mức
+\textbf{Dilithium-3 / ML-DSA-65} với $(k, l) = (6, 5)$ (mức an toàn NIST cấp 3).
+
+Ba thao tác của ML-DSA, cũng là ba thao tác được hiện thực trong đồ án:
+
+\begin{itemize}
+    \item \textbf{KeyGen:} sinh $\mathbf{A} \in R_q^{k\times l}$ từ hạt giống; lấy mẫu các
+    vector bí mật nhỏ $\mathbf{s}_1, \mathbf{s}_2$; tính $\mathbf{t} = \mathbf{A}\mathbf{s}_1
+    + \mathbf{s}_2$ rồi tách thành phần cao/thấp $(\mathbf{t}_1, \mathbf{t}_0)$ bằng
+    $\mathrm{Power2Round}$ để thu gọn khóa công khai.
+    \item \textbf{Sign:} lặp cho tới khi thỏa điều kiện -- lấy mẫu vector mặt nạ
+    $\mathbf{y}$, tính $\mathbf{w} = \mathbf{A}\mathbf{y}$ và phần cao
+    $\mathbf{w}_1 = \mathrm{HighBits}(\mathbf{w})$; sinh đa thức thách thức
+    $c = \mathrm{H}(\mu \,\|\, \mathbf{w}_1)$ (qua $\mathrm{SampleInBall}$); tính
+    $\mathbf{z} = \mathbf{y} + c\,\mathbf{s}_1$. Chữ ký bị \textit{loại bỏ} và lặp lại nếu
+    $\|\mathbf{z}\|_\infty \ge \gamma_1 - \beta$ hoặc phần thấp vượt ngưỡng; chữ ký gồm
+    $(\mathbf{z}, c, \mathbf{h})$ với $\mathbf{h}$ là gợi ý (hint).
+    \item \textbf{Verify:} tái lập $\mathbf{w}_1' = \mathrm{UseHint}\big(\mathbf{h},\,
+    \mathbf{A}\mathbf{z} - c\,\mathbf{t}_1\cdot 2^{d}\big)$ và chấp nhận chữ ký khi
+    $c = \mathrm{H}(\mu \,\|\, \mathbf{w}_1')$ đồng thời các chuẩn vô cùng của $\mathbf{z}$
+    nằm trong giới hạn cho phép.
+\end{itemize}
+
+Tương tự Kyber, khối tính toán chi phối là nhân đa thức (NTT) và băm/lấy mẫu (SHAKE);
+điểm khác biệt là $q$ lớn hơn (datapath rộng hơn) và cơ chế loại bỏ khiến số vòng lặp
+của Sign không cố định. Bảng~\ref{tab:dil-params} tóm tắt tham số của ML-DSA-65.
+
+\begin{table}[H]
+\centering
+\caption{Tham số của Dilithium-3 (ML-DSA-65).}
+\label{tab:dil-params}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Giá trị} \\
+\hline
+$n$        & Bậc đa thức                       & 256 \\
+\hline
+$q$        & Modulus nguyên tố                 & 8380417 (23-bit) \\
+\hline
+$(k, l)$   & Kích thước module                 & (6, 5) \\
+\hline
+$\eta$     & Tham số lấy mẫu bí mật            & 4 \\
+\hline
+$\gamma_1$ & Biên vector mặt nạ                & $2^{19}$ \\
+\hline
+$\gamma_2$ & Bước làm tròn phần cao            & $(q-1)/32$ \\
+\hline
+$\tau$     & Số hệ số $\pm1$ của $c$           & 49 \\
+\hline
+$\beta$    & $\tau\cdot\eta$                   & 196 \\
+\hline
+$\omega$   & Giới hạn số gợi ý (hint)          & 55 \\
+\hline
+-          & Mức an toàn NIST                  & Cấp 3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Biến đổi NTT và số học đa thức}
+
+Phép nhân hai đa thức bậc $n$ theo cách trực tiếp có độ phức tạp $O(n^2)$ và là điểm
+nghẽn hiệu năng của cả hai thuật toán. Biến đổi số-lý thuyết (Number-Theoretic Transform
+-- NTT) -- bản chất là biến đổi Fourier rời rạc trên trường hữu hạn $\mathbb{Z}_q$ --
+cho phép đưa về nhân từng điểm với độ phức tạp $O(n\log n)$:
+\[
+    \mathbf{a} \cdot \mathbf{b}
+    = \mathrm{INTT}\big(\mathrm{NTT}(\mathbf{a}) \circ \mathrm{NTT}(\mathbf{b})\big),
+\]
+trong đó $\circ$ là phép nhân từng điểm. Vì vành làm việc là $\mathbb{Z}_q[x]/(x^n+1)$
+(dạng \textit{negacyclic}), NTT sử dụng căn đơn vị bậc $2n$ để khớp với nhân tử
+$x^n + 1$.
+
+Điểm mấu chốt đối với đồ án là \textbf{sự khác biệt về cấu trúc NTT giữa hai thuật toán},
+quyết định cách thiết kế khối NTT hợp nhất:
+
+\begin{itemize}
+    \item \textbf{Kyber} ($q = 3329$): do $q$ chỉ chứa căn đơn vị bậc 256 (căn
+    nguyên thủy $\zeta = 17$) chứ không phải bậc 512, NTT là loại \textit{không hoàn toàn}
+    (incomplete) gồm 7 tầng; đầu ra là 128 đa thức bậc một, và phép nhân điểm trở thành
+    \textit{basemul} bậc hai theo modulo $(x^2 - \zeta^{\,i})$.
+    \item \textbf{Dilithium} ($q = 8380417$): do $q$ chứa căn đơn vị bậc 512 (căn nguyên
+    thủy $\zeta = 1753$), NTT là loại \textit{hoàn toàn} (complete) gồm 8 tầng; phép nhân
+    điểm là nhân vô hướng từng hệ số (pointwise).
+\end{itemize}
+
+Để rút gọn kết quả nhân về miền $\mathbb{Z}_q$ một cách hiệu quả trên phần cứng, cả hai
+thuật toán dùng \textit{rút gọn Montgomery}. Hệ số Montgomery khác nhau giữa hai thuật
+toán ($R = 2^{16}$ cho Kyber, $R = 2^{32}$ cho Dilithium) và các bảng hệ số xoay (twiddle)
+được lưu sẵn ở miền Montgomery. Đơn vị tính cơ bản của NTT là \textit{butterfly} dạng
+Cooley--Tukey (cho biến đổi thuận) và Gentleman--Sande (cho biến đổi ngược). Các khác biệt
+nêu trên (độ rộng bit, số tầng, kiểu nhân điểm, bảng twiddle) chính là những tham số được
+tham số hóa trong khối NTT hợp nhất và chọn theo một tín hiệu chế độ, trình bày ở
+Chương~3 và Chương~4.
+
+\subsection{Hàm băm SHA-3/SHAKE và lấy mẫu}
+
+Cả Kyber và Dilithium đều sử dụng rộng rãi họ hàm băm SHA-3 \cite{fips202}, xây dựng trên
+hoán vị \textbf{Keccak-$f$[1600]} theo cấu trúc bọt biển (sponge). Trong đó hai hàm mở rộng
+đầu ra (XOF) là \textbf{SHAKE128} và \textbf{SHAKE256} đóng vai trò trung tâm vì chúng sinh
+dòng byte giả ngẫu nhiên độ dài tùy ý phục vụ việc lấy mẫu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small]
+\node (iv) at (0,0) {$0^{b}$};
+\node[draw,circle,inner sep=1.3pt] (x1) at (1.6,0) {$+$};
+\node[bwbox,minimum width=9mm,minimum height=13mm] (f1) at (3.0,0) {$f$};
+\node[draw,circle,inner sep=1.3pt] (x2) at (4.4,0) {$+$};
+\node[bwbox,minimum width=9mm,minimum height=13mm] (f2) at (5.8,0) {$f$};
+\node[bwbox,minimum width=9mm,minimum height=13mm] (f3) at (8.2,0) {$f$};
+\node[bwbox,minimum width=9mm,minimum height=13mm] (f4) at (10.2,0) {$f$};
+\draw[->] (iv) -- (x1);
+\draw[->] (x1) -- (f1);
+\draw[->] (f1) -- (x2);
+\draw[->] (x2) -- (f2);
+\draw[->] (f2) -- (f3);
+\draw[->] (f3) -- (f4);
+\draw[->] (f4) -- ++(1.1,0);
+\node (p0) at (1.6,1.6) {$P_0$};
+\node (p1) at (4.4,1.6) {$P_1$};
+\draw[->] (p0) -- (x1);
+\draw[->] (p1) -- (x2);
+\draw[->] (7.0,0) -- (7.0,1.6) node[above] {$Z_0$};
+\draw[->] (9.2,0) -- (9.2,1.6) node[above] {$Z_1$};
+\draw[dashed] (6.9,-1.3) -- (6.9,2.0);
+\node at (3.7,-1.1) {Hấp thụ (absorb)};
+\node at (9.2,-1.1) {Vắt (squeeze)};
+\end{tikzpicture}
+\caption{Cấu trúc bọt biển (sponge) của SHA-3/SHAKE: hấp thụ (absorb) và vắt (squeeze) quanh hoán vị Keccak-$f$[1600].}
+\label{fig:sponge}
+\end{figure}
+
+Vai trò của SHA-3/SHAKE trong hai thuật toán:
+
+\begin{itemize}
+    \item \textbf{Trong Kyber:} SHAKE128 (XOF) mở rộng ma trận $\mathbf{A}$ bằng
+    \textit{lấy mẫu loại bỏ} (rejection sampling) trên phân bố đều $\bmod\,q$; SHAKE256
+    (PRF) sinh nhiễu theo phân bố nhị thức tâm (CBD); SHA3-256/512 dùng cho các hàm băm
+    $\mathrm{H}, \mathrm{G}$ và hàm dẫn xuất khóa.
+    \item \textbf{Trong Dilithium:} SHAKE128 dùng cho $\mathrm{ExpandA}$ (sinh $\mathbf{A}$);
+    SHAKE256 dùng cho $\mathrm{ExpandS}$ (sinh $\mathbf{s}_1, \mathbf{s}_2$),
+    $\mathrm{ExpandMask}$ (sinh $\mathbf{y}$), $\mathrm{SampleInBall}$ (sinh đa thức thách
+    thức $c$ với đúng $\tau$ hệ số khác không) và hàm băm thông điệp $\mu$.
+\end{itemize}
+
+Có thể thấy phần lớn chi phí lấy mẫu của cả hai thuật toán đều quy về các lời gọi Keccak.
+Đây là lý do thứ hai (bên cạnh NTT) để thiết kế một \textbf{khối Keccak/SHAKE dùng chung},
+góp phần đáng kể vào mục tiêu tiết kiệm tài nguyên của đồ án.
+
+\subsection{Nền tảng FPGA và giao tiếp AXI4-Lite}
+
+\textbf{FPGA} (Field-Programmable Gate Array) là mảng cổng logic khả trình, cho phép hiện
+thực các mạch số tùy biến với mức song song cao. Tài nguyên cơ bản gồm bảng tra cứu (LUT)
+và thanh ghi (FF) để tạo logic tuần tự/tổ hợp, khối DSP cho phép nhân--cộng, và bộ nhớ
+khối (BRAM). Các chỉ số LUT/FF/DSP/BRAM và tần số hoạt động tối đa ($F_{max}$) là thước đo
+chính khi đánh giá một thiết kế phần cứng.
+
+Dòng \textbf{Zynq UltraScale+ MPSoC} tích hợp trên cùng một chip phần xử lý cứng
+(Processing System -- PS, gồm lõi ARM Cortex-A53) và phần logic khả trình (Programmable
+Logic -- PL). Mô hình này rất phù hợp với bài toán tăng tốc mật mã: PS đảm nhận điều khiển
+luồng và giao tiếp, còn PL chứa lõi tăng tốc. Bo mạch đích của đồ án là \textbf{Xilinx Kria
+KV260} (\texttt{xck26}), hướng ứng dụng biên; phương án dự phòng là ZCU106
+(\texttt{xczu7ev}).
+
+\textbf{AXI4-Lite} là một biến thể nhẹ của giao thức AXI4 (thuộc chuẩn AMBA), dùng cho các
+giao dịch đọc/ghi thanh ghi đơn lẻ với logic tối giản -- phù hợp để PS cấu hình và điều
+khiển lõi tăng tốc thông qua một bản đồ thanh ghi. Giao thức dựa trên cơ chế bắt tay
+\texttt{VALID}/\texttt{READY} trên năm kênh (địa chỉ ghi, dữ liệu ghi, phản hồi ghi, địa
+chỉ đọc, dữ liệu đọc). Trên bo mạch, khung \textbf{PYNQ} cho phép điều khiển lõi tăng tốc
+từ Python thông qua lớp Overlay và truy cập thanh ghi bằng MMIO, giúp rút ngắn thời gian
+kiểm thử trên phần cứng thực.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}]
+\node[bwblk, minimum width=34mm, minimum height=18mm] (ps) at (0,0)
+  {Processing System (PS)\\ARM Cortex-A53\\+ DDR4};
+\node[bwblk, minimum width=34mm, minimum height=18mm] (pl) at (6.5,0)
+  {Programmable Logic (PL)\\Lõi tăng tốc PQC};
+\draw[<->] (ps) -- node[above, font=\scriptsize]{AXI4-Lite} (pl);
+\node[font=\scriptsize] at (3.25,-1.4) {Zynq UltraScale+ MPSoC (KV260)};
+\end{tikzpicture}
+\caption{Kiến trúc hệ thống PS--PL trên Zynq UltraScale+ MPSoC: PS điều khiển lõi tăng tốc trong PL qua giao tiếp AXI4-Lite.}
+\label{fig:pspl-generic}
+\end{figure}
+
+\subsection{Các công trình liên quan}
+
+Các thiết kế phần cứng cho PQC dựa trên lưới đã được nghiên cứu rộng rãi và có thể chia
+thành ba nhóm:
+
+\begin{itemize}
+    \item \textbf{Tăng tốc riêng Kyber:} nhiều công trình tối ưu đường NTT và khối lấy mẫu
+    cho ML-KEM, hướng tới diện tích nhỏ hoặc thông lượng cao trên FPGA.
+    \item \textbf{Tăng tốc riêng Dilithium:} các thiết kế tập trung vào NTT bậc lớn
+    ($q$ 23-bit), khối lấy mẫu và cơ chế loại bỏ của ML-DSA; tiêu biểu là hướng kiến trúc
+    hiệu năng cao của Beckwith và cộng sự.
+    \item \textbf{Bộ xử lý mật mã hợp nhất:} một số công trình chia sẻ tài nguyên giữa
+    nhiều thuật toán dựa trên lưới, ví dụ bộ xử lý cấu hình được Sapphire (Banerjee và cộng
+    sự) hay thiết kế hợp nhất Kyber + Dilithium KaLi (Aikata và cộng sự), trong đó khối NTT
+    và Keccak được dùng chung.
+\end{itemize}
+
+So với nhóm thứ ba, đồ án này đặt trọng tâm vào một kiến trúc hợp nhất gọn, hỗ trợ đầy đủ
+sáu thao tác của cả hai thuật toán trên cùng datapath NTT và SHAKE, điều khiển qua
+AXI4-Lite và hướng triển khai trên Kria KV260, với toàn bộ chức năng được kiểm chứng
+\textit{bit-exact} so với mô hình chuẩn pq-crystals. Việc so sánh định lượng chi tiết (tài
+nguyên, hiệu năng) với các công trình trên cần số liệu tổng hợp phần cứng và được xác định
+là hướng phát triển tiếp theo (Chương~6).
+
+\textit{[Ghi chú: cần bổ sung trích dẫn đầy đủ cho các công trình Beckwith, Sapphire, KaLi
+và các thiết kế Kyber/Dilithium riêng lẻ vào mục Tài liệu tham khảo.]}
+
+\newpage
+% =====================================================================
+% CHƯƠNG 3
+% =====================================================================
+\section{Thiết kế kiến trúc hệ thống}
+
+Chương này trình bày kiến trúc của bộ tăng tốc hợp nhất: bức tranh tổng thể ở mức
+hệ thống (PS--PL), ý tưởng dùng chung đường dữ liệu cho cả hai thuật toán, giao tiếp
+AXI4-Lite với bản đồ thanh ghi, và tầng điều khiển gồm sáu máy trạng thái. Chi tiết
+hiện thực từng khối sẽ được trình bày ở Chương~4.
+
+\subsection{Kiến trúc tổng thể hệ thống}
+
+Hệ thống được tổ chức theo mô hình đồng thiết kế phần cứng--phần mềm trên nền Zynq
+UltraScale+ MPSoC. Phần xử lý (PS, lõi ARM Cortex-A53) đảm nhận điều khiển và trao
+đổi dữ liệu; toàn bộ phần tính toán mật mã nằm trong phần logic khả trình (PL) dưới
+dạng một lõi tăng tốc. Hai bên giao tiếp qua chuẩn \textbf{AXI4-Lite}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+% ===== Chú giải =====
+\node[mod,sh,minimum width=6mm,minimum height=3mm] (lS) at (0.2,19.9) {};
+\node[anchor=west] at (0.75,19.9) {Dùng chung};
+\node[mod,ky,minimum width=6mm,minimum height=3mm] at (3.3,19.9) {};
+\node[anchor=west] at (3.85,19.9) {Kyber};
+\node[mod,di,minimum width=6mm,minimum height=3mm] at (5.7,19.9) {};
+\node[anchor=west] at (6.25,19.9) {Dilithium};
+\node[mod,minimum width=6mm,minimum height=3mm] at (8.7,19.9) {};
+\node[anchor=west] at (9.25,19.9) {Hạ tầng};
+\draw[dat] (11.6,19.9) -- (12.3,19.9); \node[anchor=west] at (12.35,19.9) {Dữ liệu};
+\draw[ctl] (14.3,19.9) -- (15.0,19.9); \node[anchor=west] at (15.05,19.9) {Điều khiển};
+
+% ===== Vỏ ngoài: Zynq =====
+\node[bwcont, fit={(0.2,4.3)(18.8,19.4)}] (zynq) {};
+\node[anchor=north, font={\small\bfseries}] at (9.5,19.15) {Zynq UltraScale+ MPSoC (KV260 / xck26-sfvc784-2LV-c)};
+
+% ===== Cột PS =====
+\node[font={\scriptsize\bfseries}] (ps_t) at (2.05,18.2) {PS (ARM Cortex-A53)};
+\node[mod, text width=26mm] (ps_sw)  at (2.05,17.3) {\textbf{SW Driver}\\lớp API điều khiển};
+\node[mod,ky, text width=26mm] (ps_kem) at (2.05,16.1) {\textbf{Kyber KEM}\\KeyGen/Encaps/Decaps};
+\node[mod,di, text width=26mm] (ps_sig) at (2.05,14.9) {\textbf{Dilithium Sig}\\KeyGen/Sign/Verify};
+\node[mod, text width=26mm] (ps_buf) at (2.05,13.6) {\textbf{Data Buffers}\\pk/sk/ct/sig, msg/seed (DDR4)};
+\node[bwcont, fit=(ps_t)(ps_sw)(ps_kem)(ps_sig)(ps_buf)] {};
+
+% ===== Vỏ PL =====
+\node[bwcont, fit={(4.3,4.5)(18.7,18.6)}] (pl) {};
+\node[anchor=north, font={\scriptsize\bfseries}] at (11.5,18.55) {PL (Programmable Logic)};
+
+% ---- Hàng 1 ----
+\node[mod, text width=40mm] (axi) at (7.0,17.1) {\textbf{AXI-Lite Slave}\\Register file (ctrl/status)\\mode[0], op[1:0], start/done};
+\node[mod, text width=40mm] (mfsm) at (11.5,17.1) {\textbf{Main Controller FSM}\\Kyber: KG$\to$EC$\to$DC\\Dilithium: KG$\to$SN$\to$VY};
+\node[mod, text width=40mm] (dma) at (16.0,17.1) {\textbf{DMA Engine}\\AXI-Stream master/slave\\burst 128-bit};
+
+% ---- Hàng 2 ----
+\node[mod,sh, text width=40mm] (kec) at (7.0,14.3) {\textbf{Keccak / SHAKE}\\Keccak-$f$[1600] (24 vòng)\\Absorb/Squeeze (r=1344/1088)\\SHAKE-128/256, SHA3-256/512\\FIFO in/out 64b, Padder};
+\node[mod, text width=40mm] (smp) at (11.5,14.3) {\textbf{Sampling Unit}\\(Kyber) CBD $\eta$=2,3; Parse A\\(Dil) ExpandA / ExpandS\\(Dil) ExpandMask; SampleInBall\\Output FIFO coeff[22:0]$\times$4};
+\node[mod,sh, text width=40mm] (ntt) at (16.0,14.3) {\textbf{Unified NTT Engine}\\Butterfly CT/GS, 23-bit\\Montgomery mul (q,R mode-select)\\Twiddle ROM (Ky Z[0:127]/Dil Z[0:255])\\NTT/INTT/PWM/Basemul};
+
+% ---- Hàng 3: RAM ----
+\node[mod,sh, text width=132mm] (ram) at (11.5,11.6) {\textbf{Coefficient RAM Banks --- Dual-Port BRAM}\\poly\_a[256] $\cdot$ poly\_b[256] $\cdot$ poly\_t[256] (23b$\times$256) $\cdot$ Matrix A $\cdot$ sk/sig buffers $\cdot$ working regs ($\rho,\sigma,K,tr,\mu$)};
+
+% ---- Hàng 4 ----
+\node[mod, text width=40mm] (cod) at (7.0,8.8) {\textbf{Encode / Decode}\\(Kyber) ByteEnc/Dec, Compress\\(Dil) BitPack, HintPack\\(chung) serializer AXI$\leftrightarrow$poly};
+\node[mod, text width=40mm] (marith) at (11.5,8.8) {\textbf{Modular Arithmetic}\\(chung) ModAdd/Sub (3329 / 8380417)\\(Dil) Power2Round, Make/UseHint\\(Dil) NormCheck ($\|z\|,\|r_0\|$)};
+\node[mod, text width=40mm] (red) at (16.0,8.8) {\textbf{Reduction Units}\\(chung) Montgomery (NTT)\\(Kyber) Barrett (GS)\\f-multiply (Ky f=1441 / Dil f=41978)};
+
+% ---- Hàng 5: I/O ----
+\node[mod, text width=132mm] (io) at (11.5,6.4) {\textbf{External I/O via AXI + DMA}\\(Kyber) pk 800B / sk 1632B / ct 768B \quad (Dilithium) pk 1312B / sk 2560B / sig 2420B \quad (chung) msg, seed};
+
+% ---- Ghi chú đóng góp ----
+\node[grp, text width=132mm, align=left] (rs) at (11.5,5.0) {\textbf{Đóng góp chính --- dùng chung tài nguyên:} lõi Keccak-$f$[1600] chung cho mọi hàm băm; butterfly NTT 23-bit chung cho Kyber ($q$=3329) và Dilithium ($q$=8380417) qua mode-select; nhân Montgomery chung với tham số $q,R$ cấu hình.};
+
+% ===== Mũi tên =====
+\draw[dat] (ps_buf.east|-ps_kem) -- node[above]{AXI/HP} (axi.west);
+\draw[ctl] (mfsm) -- (smp);
+\draw[dat] (kec) -- (smp);
+\draw[dat] (ntt) -- (ram);
+\draw[dat] (smp) -- (ram);
+\draw[dat] (ram) -- (marith);
+\draw[dat] (ram) -- (cod);
+\draw[dat] (ram) -- (red);
+\end{tikzpicture}%
+}
+\caption{Kiến trúc tổng thể hệ thống trên Zynq UltraScale+ MPSoC (KV260): PS điều khiển qua AXI4-Lite; trong PL, các khối dùng chung (Keccak/SHAKE, NTT hợp nhất, bộ nhớ hệ số, nhân Montgomery) được chia sẻ cho cả Kyber và Dilithium. Quy ước nét: đậm = dùng chung, đứt = riêng Kyber, gạch--chấm = riêng Dilithium, thường = hạ tầng.}
+\label{fig:arch-overall}
+\end{figure}
+
+Về mặt RTL, thiết kế được phân thành ba tầng từ ngoài vào trong:
+
+\begin{itemize}
+    \item \texttt{pqc\_axi\_wrapper} -- lớp vỏ chuẩn Xilinx, đóng gói lõi thành một IP
+    AXI để ghép vào block design trên Vivado.
+    \item \texttt{pqc\_top} -- tầng tích hợp: chứa khối giao tiếp \texttt{axi\_lite\_pqc},
+    sáu máy trạng thái điều khiển (một cho mỗi thao tác), và bộ dồn kênh chọn FSM theo
+    tín hiệu \texttt{op\_sel}; tất cả nối tới một đường dữ liệu dùng chung.
+    \item \texttt{unified\_top} -- đường dữ liệu hợp nhất, chứa các khối tính toán dùng
+    chung (NTT, Keccak/SHAKE, lấy mẫu, codec, bộ nhớ đa thức, ALU, làm tròn, cầu
+    NTT--RAM).
+\end{itemize}
+
+Quy trình thực thi một thao tác, nhìn từ phía PS, diễn ra như sau:
+
+\begin{enumerate}
+    \item PS ghi thanh ghi \texttt{CTRL} để đặt \texttt{OP\_SEL} (chọn 1 trong 6 thao tác).
+    \item Khi lõi rảnh (\texttt{busy}=0), PS nạp dữ liệu đầu vào -- các hạt giống (seed)
+    và/hoặc các đa thức -- vào bộ nhớ \texttt{poly\_ram} thông qua các thanh ghi của
+    AXI4-Lite.
+    \item PS phát xung \texttt{START}; FSM tương ứng chiếm quyền điều khiển đường dữ liệu
+    và thực thi thuật toán.
+    \item PS đọc thanh ghi \texttt{STATUS} (polling) cho tới khi cờ \texttt{done} bật, đồng
+    thời lấy các cờ kết quả như \texttt{accept} (Verify) hay \texttt{sign\_valid} (Sign).
+    \item PS đọc kết quả (khóa, bản mã, chữ ký\ldots) trở ra từ \texttt{poly\_ram}.
+\end{enumerate}
+
+Trên bo mạch, lớp phần mềm được hiện thực bằng driver PYNQ (\texttt{pqc\_driver.py}): PS
+truy cập bản đồ thanh ghi của lõi qua MMIO từ Python, giúp rút ngắn thời gian kiểm thử.
+
+\subsection{Kiến trúc hợp nhất và đường dữ liệu dùng chung}
+
+Điểm cốt lõi của đồ án là \textbf{toàn bộ sáu thao tác của hai thuật toán cùng chia sẻ
+một đường dữ liệu duy nhất} (\texttt{unified\_top}), thay vì hiện thực hai lõi riêng.
+Việc chọn thuật toán tại mỗi thời điểm được quyết định bởi các tín hiệu chế độ một bit
+(\texttt{ntt\_mode}, \texttt{algo\_mode}): giá trị $0$ ứng với Kyber ($q=3329$), giá trị
+$1$ ứng với Dilithium ($q=8380417$). Để chứa được trường số lớn hơn, toàn bộ đường dữ
+liệu số học dùng chung độ rộng \textbf{23-bit có dấu} (đủ cho Dilithium; Kyber dùng dư
+phần cao). Bảng~\ref{tab:shared-blocks} liệt kê các khối dùng chung trong
+\texttt{unified\_top}.
+
+\begin{table}[H]
+\centering
+\caption{Các khối tính toán dùng chung trong \texttt{unified\_top}.}
+\label{tab:shared-blocks}
+\begin{tabular}{|p{3.6cm}|p{6.6cm}|p{2.3cm}|}
+\hline
+\textbf{Khối (module)} & \textbf{Chức năng} & \textbf{Dùng cho} \\
+\hline
+\texttt{ntt\_core}       & NTT / INTT / nhân điểm, datapath 23-bit, chọn trường theo \texttt{mode} & Cả hai \\
+\hline
+\texttt{keccak\_top}     & Keccak-$f$[1600]: SHAKE128/256, SHA3-256/512 & Cả hai \\
+\hline
+Bộ lấy mẫu               & \texttt{cbd\_sampler}, \texttt{rej\_uniform}, \texttt{rej\_bounded}, \texttt{kyber\_parse}, \texttt{expand\_mask}, \texttt{sample\_in\_ball} & Cả hai \\
+\hline
+Bộ codec                 & \texttt{kyber\_compress}, \texttt{dil\_codec}, \texttt{bit\_pack}, \texttt{bit\_unpack} & Cả hai \\
+\hline
+\texttt{poly\_ram}       & BRAM hai cổng, 32 slot $\times$ 256 hệ số $\times$ 23-bit & Cả hai \\
+\hline
+\texttt{poly\_alu}       & Cộng / trừ / sao chép / đổi dấu $\bmod\,q$ & Cả hai \\
+\hline
+\texttt{dil\_round}      & Power2Round, Decompose, HighBits, LowBits, MakeHint, UseHint & Dilithium \\
+\hline
+\texttt{ntt\_ram\_bridge} & Cầu chuyển dữ liệu giữa \texttt{poly\_ram} và \texttt{ntt\_core} & Cả hai \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small]
+\node[bwbox, align=center, minimum width=30mm, minimum height=15mm] (ram) at (0,0)
+  {\texttt{poly\_ram}\\32$\times$256$\times$23-bit\\(dual-port)};
+\node[bwbox, align=center] (brg) at (0,1.9) {\texttt{ntt\_ram\_bridge}};
+\node[bwbox, align=center] (ntt) at (0,3.2) {\texttt{ntt\_core}\\(NTT/INTT/PMUL)};
+\node[bwbox, align=center] (kec) at (-4.3,0) {\texttt{keccak\_top}\\SHAKE/SHA3};
+\node[bwbox, align=center] (alu) at (4.3,0) {\texttt{poly\_alu}};
+\node[bwbox, align=center] (smp) at (-3.4,-2.6) {Bộ lấy mẫu\\(CBD, rej,\ldots)};
+\node[bwbox, align=center] (rnd) at (0,-2.9) {\texttt{dil\_round}};
+\node[bwbox, align=center] (cod) at (3.4,-2.6) {Codec\\(compress, pack\ldots)};
+\draw[<->] (ram) -- (brg);
+\draw[<->] (brg) -- (ntt);
+\draw[<->] (ram) -- (kec);
+\draw[<->] (ram) -- (alu);
+\draw[<->] (ram) -- (smp);
+\draw[<->] (ram) -- (rnd);
+\draw[<->] (ram) -- (cod);
+\end{tikzpicture}
+\caption{Sơ đồ khối đường dữ liệu hợp nhất \texttt{unified\_top}: các khối dùng chung trao đổi đa thức với bộ nhớ trung tâm \texttt{poly\_ram}; \texttt{ntt\_core} truy cập qua cầu \texttt{ntt\_ram\_bridge}.}
+\label{fig:unified-dp}
+\end{figure}
+
+Vai trò trung tâm thuộc về \textbf{bộ nhớ đa thức \texttt{poly\_ram}}: đây là một BRAM hai
+cổng (true dual-port) tổ chức thành 32 ô nhớ (slot), mỗi ô chứa một đa thức 256 hệ số
+23-bit. Mọi khối tính toán đều đọc/ghi đa thức qua \texttt{poly\_ram}, biến nó thành không
+gian làm việc chung của cả hai thuật toán. Khối \texttt{ntt\_ram\_bridge} đóng vai trò
+chuyển một đa thức từ \texttt{poly\_ram} vào bộ nhớ hệ số của \texttt{ntt\_core} (lệnh
+\texttt{LOAD}) và ngược lại (lệnh \texttt{STORE}), nhờ đó \texttt{ntt\_core} chỉ cần một
+giao diện bộ nhớ nội bộ nhỏ gọn. Nhờ cấu trúc dùng chung này, phần logic tốn kém nhất --
+khối NTT và khối Keccak -- chỉ cần hiện thực \textit{một lần} cho cả KEM lẫn chữ ký, đúng
+với mục tiêu tiết kiệm tài nguyên của đề tài.
+
+\subsection{Giao tiếp AXI4-Lite và sơ đồ thanh ghi}
+
+Khối \texttt{axi\_lite\_pqc} là một AXI4-Lite slave, cung cấp cho PS một bản đồ thanh ghi
+để nạp dữ liệu, ra lệnh và đọc kết quả. Bảng~\ref{tab:regmap} trình bày bản đồ thanh ghi.
+
+\begin{table}[H]
+\centering
+\caption{Bản đồ thanh ghi AXI4-Lite của lõi tăng tốc.}
+\label{tab:regmap}
+\begin{tabular}{|p{1.1cm}|p{2.1cm}|p{0.7cm}|p{7.2cm}|}
+\hline
+\textbf{Offset} & \textbf{Tên} & \textbf{R/W} & \textbf{Mô tả} \\
+\hline
+0x00 & \texttt{CTRL}       & W & bit0 = \texttt{START} (xung), [6:4] = \texttt{OP\_SEL}, bit8 = \texttt{SOFT\_RESET} \\
+\hline
+0x04 & \texttt{STATUS}     & R & bit0 busy, bit1 done, bit2 accept, bit3 sign\_valid, bit4 rejected; [15:8] = hint\_total \\
+\hline
+0x08 & \texttt{SEED\_ADDR} & W & địa chỉ nạp seed cho FSM \\
+\hline
+0x0C & \texttt{SEED\_DATA} & W & ghi $\rightarrow$ phát seed tới FSM \\
+\hline
+0x10 & \texttt{MEM\_ADDR}  & W & địa chỉ \texttt{poly\_ram} = \{slot, idx\} \\
+\hline
+0x14 & \texttt{MEM\_WDATA} & W & ghi hệ số 23-bit vào \texttt{poly\_ram}; địa chỉ tự tăng \\
+\hline
+0x18 & \texttt{MEM\_RDATA} & R & đọc hệ số 23-bit từ \texttt{poly\_ram}; địa chỉ tự tăng \\
+\hline
+0x1C & \texttt{CTILDE\_ADDR}& W & chỉ số word $\tilde{c}$ cần đọc (Sign) \\
+\hline
+0x20 & \texttt{CTILDE\_DATA}& R & đọc $\tilde{c}$ 32-bit (chữ ký Dilithium) \\
+\hline
+\end{tabular}
+\end{table}
+
+Trường \texttt{OP\_SEL} 3-bit trong thanh ghi \texttt{CTRL} chọn thao tác được thực thi,
+theo Bảng~\ref{tab:opsel}.
+
+\begin{table}[H]
+\centering
+\caption{Mã hóa trường \texttt{OP\_SEL}.}
+\label{tab:opsel}
+\begin{tabular}{|c|c|l|}
+\hline
+\textbf{OP\_SEL} & \textbf{Thao tác} & \textbf{Nhóm} \\
+\hline
+0 & Kyber KeyGen     & Trao đổi khóa (KEM) \\
+\hline
+1 & Kyber Encrypt    & Trao đổi khóa (KEM) \\
+\hline
+2 & Kyber Decrypt    & Trao đổi khóa (KEM) \\
+\hline
+3 & Dilithium KeyGen & Chữ ký số \\
+\hline
+4 & Dilithium Sign   & Chữ ký số \\
+\hline
+5 & Dilithium Verify & Chữ ký số \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Giao thức điều khiển.} PS phải ghi \texttt{CTRL} để đặt \texttt{OP\_SEL}
+\textit{trước}, sau đó nạp seed và/hoặc dữ liệu đa thức, rồi mới phát \texttt{START}. Thanh
+ghi \texttt{MEM\_ADDR} tự động tăng sau mỗi lần ghi \texttt{MEM\_WDATA} hoặc đọc
+\texttt{MEM\_RDATA}, cho phép nạp/đọc cả một đa thức bằng truy cập tuần tự mà không phải
+cập nhật địa chỉ từng hệ số. Do \texttt{poly\_ram} là BRAM đồng bộ (có độ trễ đọc), kênh
+đọc AXI của \texttt{MEM\_RDATA} được chèn một số chu kỳ chờ trước khi trả dữ liệu hợp lệ.
+
+\textbf{Chia sẻ truy cập \texttt{poly\_ram}.} Một cơ chế quan trọng ở \texttt{pqc\_top} là
+bộ nhớ đa thức được chia sẻ giữa PS và FSM theo trạng thái \texttt{busy}: khi lõi đang bận
+(\texttt{busy}=1), cổng \texttt{poly\_ram} do FSM đang hoạt động điều khiển; khi lõi rảnh
+(\texttt{busy}=0), cổng được trả về cho AXI để PS nạp đầu vào hoặc đọc kết quả. Nhờ vậy
+cùng một bộ nhớ vừa là nơi PS trao đổi dữ liệu, vừa là không gian làm việc của phần cứng,
+tránh phải nhân đôi bộ đệm.
+
+\subsection{Khối điều khiển và máy trạng thái}
+
+Mỗi thao tác được điều khiển bởi một máy trạng thái hữu hạn (FSM) riêng; \texttt{pqc\_top}
+chứa đủ sáu FSM: \texttt{kyber\_keygen\_ctrl}, \texttt{kyber\_encrypt\_ctrl},
+\texttt{kyber\_decrypt\_ctrl}, \texttt{dil\_keygen\_ctrl}, \texttt{dil\_sign\_ctrl} và
+\texttt{dil\_verify\_ctrl}. Mỗi FSM phát một \textit{xung kích hoạt} khi
+\texttt{START} xảy ra đúng với \texttt{OP\_SEL} của nó, do đó \textbf{tại một thời điểm chỉ
+có một FSM hoạt động}. Một mạng dồn kênh (multiplexer) theo \texttt{op\_sel} định tuyến
+các tín hiệu điều khiển của FSM đang hoạt động tới đường dữ liệu, đồng thời gom các tín
+hiệu trạng thái (\texttt{busy}, \texttt{done}\ldots) từ sáu FSM thành một giao diện
+thống nhất với \texttt{axi\_lite\_pqc}. Cách này vừa đơn giản hóa giao tiếp, vừa bảo đảm
+các khối dùng chung chỉ phục vụ một ``khách'' tại mỗi thời điểm.
+
+Thay vì tự tính toán, mỗi FSM điều phối các khối dùng chung thông qua một tập lệnh
+thống nhất tới \texttt{unified\_top}: khởi động Keccak (\texttt{keccak\_func}/\texttt{start}),
+lấy mẫu (\texttt{sample\_mode}/\texttt{start}), nạp/ghi đa thức qua cầu
+(\texttt{brg\_cmd}: LOAD\_A/LOAD\_B/STORE\_A/STORE\_B), chạy NTT
+(\texttt{ntt\_op}: NTT/INTT/PMUL), tính số học đa thức (\texttt{alu\_op}:
+ADD/SUB/COPY/NEG) và làm tròn (\texttt{round\_mode}); đồng thời nhận lại các tín hiệu
+hoàn thành (\texttt{brg\_done}, \texttt{ntt\_done}, \texttt{alu\_done}\ldots) để chuyển
+trạng thái. FSM phức tạp nhất là \texttt{dil\_sign\_ctrl}, do thao tác Sign chứa vòng lặp
+loại bỏ (rejection loop) với các phép kiểm tra chuẩn vô cùng.
+
+Mỗi FSM quy ước một \textbf{sơ đồ cấp phát slot} trên \texttt{poly\_ram} để lưu các đa thức
+trung gian. Bảng~\ref{tab:slotmap} minh họa cấp phát slot của FSM Sign.
+
+\begin{table}[H]
+\centering
+\caption{Ví dụ cấp phát slot \texttt{poly\_ram} cho FSM \texttt{dil\_sign\_ctrl}.}
+\label{tab:slotmap}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Slot} & \textbf{Nội dung} \\
+\hline
+0--4   & $\mathbf{s}_1$ (vector bí mật, $l=5$) \\
+\hline
+5--10  & $\mathbf{s}_2$ (vector bí mật, $k=6$) \\
+\hline
+11--16 & $\mathbf{t}_0$ (phần thấp của $\mathbf{t}$) \\
+\hline
+17--21 & $\mathbf{y}$ (vector mặt nạ) \\
+\hline
+22--27 & $\mathbf{w}$ \\
+\hline
+28     & $\hat{c}$ (đa thức thách thức ở miền NTT) \\
+\hline
+29--30 & vùng nhớ tạm (TMP\_A, TMP\_MUL) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, node distance=6mm and 9mm]
+\node[bwstate] (idle) {IDLE};
+\node[bwstate, right=of idle] (ntt) {NTT\\bí mật};
+\node[bwstate, right=of ntt] (genw) {Sinh $y$,\\tính $w$};
+\node[bwstate, right=of genw] (c) {Sinh $c$};
+\node[bwstate, right=of c] (z) {Tính $z$,\\kiểm tra};
+\node[bwstate, right=of z] (done) {DONE};
+\draw[->] (idle) -- (ntt);
+\draw[->] (ntt) -- (genw);
+\draw[->] (genw) -- (c);
+\draw[->] (c) -- (z);
+\draw[->] (z) -- node[above, font=\scriptsize]{đạt} (done);
+\draw[->] (z) to[out=-120, in=-60] node[below, font=\scriptsize]{loại bỏ} (genw);
+\end{tikzpicture}
+\caption{Lược đồ trạng thái rút gọn của FSM \texttt{dil\_sign\_ctrl}: vòng lặp loại bỏ quay lại pha sinh $y$ khi chữ ký chưa đạt điều kiện chuẩn vô cùng.}
+\label{fig:sign-fsm}
+\end{figure}
+
+Các FSM tham số hóa theo hằng số của từng thuật toán và mức bảo mật (ví dụ với Sign:
+$k=6$, $l=5$, $q=8380417$, $\tau=49$, $\beta=196$, $\gamma_1=2^{19}$,
+$\gamma_2=(q-1)/32$, $\omega=55$), nhất quán với các giá trị đã nêu ở Chương~2. Chi tiết
+hiện thực bên trong từng khối dùng chung được trình bày ở Chương~4.
+
+\newpage
+% =====================================================================
+% CHƯƠNG 4
+% =====================================================================
+\section{Hiện thực các khối}
+
+Chương này trình bày chi tiết hiện thực RTL (Verilog) của từng khối dùng chung đã giới
+thiệu ở Chương~3, theo thứ tự từ khối băm, khối lấy mẫu, khối NTT, đến khối số học/codec,
+và cuối cùng là việc tích hợp toàn lõi cùng driver PYNQ.
+
+\subsection{Khối Keccak/SHAKE}
+
+Khối băm được tách thành hai phần. \texttt{keccak\_round} hiện thực \textbf{một vòng
+Keccak-$f$[1600] hoàn toàn tổ hợp}, gồm đủ năm bước $\theta, \rho, \pi, \chi, \iota$ trên
+trạng thái 1600-bit (kế thừa và điều chỉnh từ nhân freecores/sha3). \texttt{keccak\_top}
+là bộ điều khiển hấp thụ--vắt (absorb--squeeze): nó lặp vòng tổ hợp này \textbf{24 lần}
+(24 chu kỳ) cho mỗi lần hoán vị, quản lý trạng thái 50$\times$32-bit và ánh xạ byte theo
+quy ước FIPS 202.
+
+Giao tiếp của \texttt{keccak\_top} dùng cơ chế bắt tay: cổng hấp thụ nạp dữ liệu 32-bit
+(\texttt{din}/\texttt{din\_valid}/\texttt{din\_ready}, cùng \texttt{din\_last} và
+\texttt{din\_num} cho word cuối), cổng vắt xuất 32-bit (\texttt{dout}/\texttt{dout\_valid}/
+\texttt{dout\_next}). Khối hỗ trợ bốn hàm chọn bằng \texttt{func\_sel}, với tốc độ rate
+khác nhau (Bảng~\ref{tab:keccak-rate}); SHAKE128/256 là XOF (vắt độ dài tùy ý), còn
+SHA3-256/512 cho đầu ra cố định.
+
+\begin{table}[H]
+\centering
+\caption{Tham số rate của các hàm trong \texttt{keccak\_top}.}
+\label{tab:keccak-rate}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Hàm} & \textbf{Rate $r$ (bit)} & \textbf{Rate (word 32-bit)} & \textbf{Dung lượng $c$ (bit)} \\
+\hline
+SHAKE128 & 1344 & 42 & 256 \\
+\hline
+SHAKE256 & 1088 & 34 & 512 \\
+\hline
+SHA3-256 & 1088 & 34 & 512 \\
+\hline
+SHA3-512 & 576  & 18 & 1024 \\
+\hline
+\end{tabular}
+\end{table}
+
+Thời gian xử lý mỗi khối rate bằng \textit{(số word rate) $+$ 24} chu kỳ; ví dụ một khối
+SHAKE128 tốn $42+24=66$ chu kỳ. Đây là khối chịu tải nặng nhất và được gọi liên tục bởi
+mọi khối lấy mẫu, nên việc dùng chung một \texttt{keccak\_top} cho cả hai thuật toán mang
+lại tiết kiệm tài nguyên rõ rệt.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod, align=center] (fin) at (0,0) {FIFO\_IN\\din 32b};
+\node[mod, align=center] (abs) at (2.3,0) {Absorb\\(XOR rate)};
+\node[mod, align=center] (st)  at (4.9,0) {State\\1600-bit\\(50$\times$32)};
+\node[mod, align=center] (rnd) at (8.2,0) {keccak\_round\\$\theta\,\rho\,\pi\,\chi\,\iota$ (tổ hợp)};
+\node[mod, align=center] (sq)  at (4.9,-2.0) {Squeeze};
+\node[mod, align=center] (fout)at (2.3,-2.0) {FIFO\_OUT\\dout 32b};
+\node[mod, align=center] (fsm) at (8.2,-2.0) {FSM\\IDLE/ABSORB/PAD/\\PERMUTE/SQUEEZE};
+\draw[dat] (fin) -- (abs);
+\draw[dat] (abs) -- (st);
+\draw[dat] (st) -- (rnd);
+\draw[dat] (rnd.north) to[out=120,in=60] node[above,font=\tiny]{$\times 24$ vòng} (st.north);
+\draw[dat] (st) -- (sq);
+\draw[dat] (sq) -- (fout);
+\draw[ctl] (fsm.north) -- (rnd.south);
+\draw[ctl] (fsm) -- (sq);
+\end{tikzpicture}
+\caption{Sơ đồ khối \texttt{keccak\_top}: hấp thụ dữ liệu vào trạng thái 1600-bit, lặp \texttt{keccak\_round} 24 vòng cho mỗi lần hoán vị, rồi vắt ra FIFO đầu ra.}
+\label{fig:keccak}
+\end{figure}
+
+\subsection{Khối lấy mẫu đa thức}
+
+Các khối lấy mẫu đều hoạt động theo mô hình \textbf{dòng (streaming)}: chúng tiêu thụ các
+word 32-bit từ cổng vắt của \texttt{keccak\_top}, dùng một thanh ghi dịch để tích lũy bit,
+trích xuất hệ số theo quy tắc của từng thuật toán, và xuất ra tối đa 256 hệ số. Khi thanh
+ghi dịch cạn, khối tự yêu cầu word kế tiếp từ SHAKE. Bảng~\ref{tab:samplers} tóm tắt các
+khối lấy mẫu.
+
+\begin{table}[H]
+\centering
+\caption{Các khối lấy mẫu và thuật toán tương ứng.}
+\label{tab:samplers}
+\begin{tabular}{|l|p{5.3cm}|c|p{2.9cm}|}
+\hline
+\textbf{Module} & \textbf{Thuật toán (FIPS)} & \textbf{Nguồn} & \textbf{Dùng cho} \\
+\hline
+\texttt{cbd\_sampler}    & SamplePolyCBD$_\eta$ (FIPS 203, Alg.\ 8)  & SHAKE256 & Kyber (nhiễu $\mathbf{s},\mathbf{e}$) \\
+\hline
+\texttt{rej\_uniform}    & RejNTTPoly (FIPS 204, Alg.\ 30)           & SHAKE128 & Dilithium (ma trận $\mathbf{A}$) \\
+\hline
+\texttt{rej\_bounded}    & RejBoundedPoly (FIPS 204, Alg.\ 31)       & SHAKE256 & Dilithium ($\mathbf{s}_1,\mathbf{s}_2$) \\
+\hline
+\texttt{expand\_mask}    & ExpandMask (FIPS 204, Alg.\ 36)           & SHAKE256 & Dilithium ($\mathbf{y}$) \\
+\hline
+\texttt{sample\_in\_ball}& SampleInBall (FIPS 204, Alg.\ 32)         & SHAKE256 & Dilithium ($c$) \\
+\hline
+\end{tabular}
+\end{table}
+
+Một vài đặc điểm hiện thực đáng chú ý:
+
+\begin{itemize}
+    \item \texttt{cbd\_sampler}: trích $2\eta$ bit mỗi hệ số, đếm số bit 1 (popcount) của
+    hai nửa $\eta$-bit được $a,b$, hệ số $= a - b$ ánh xạ về $[0,q{-}1]$ với $q=3329$
+    ($\eta\in\{2,3\}$).
+    \item \texttt{rej\_uniform}: ghép 3 byte thành số 24-bit, xóa bit 23, chấp nhận nếu
+    $< q = 8380417$ (loại bỏ nếu không) -- lấy mẫu loại bỏ trên phân bố đều.
+    \item \texttt{rej\_bounded}: xét từng nibble (4 bit); $\eta{=}2$ loại nibble $\ge 5$
+    rồi lấy $2-\text{nibble}$; $\eta{=}4$ loại nibble $\ge 9$ rồi lấy $4-\text{nibble}$.
+    \item \texttt{expand\_mask}: trích giá trị 20-bit, hệ số $= \gamma_1 - \text{raw}$ với
+    $\gamma_1=2^{19}$, không loại bỏ (mỗi 20 bit cho đúng một hệ số).
+    \item \texttt{sample\_in\_ball}: dùng mảng thanh ghi $256\times23$-bit, sinh đa thức
+    $c$ có đúng $\tau=49$ hệ số khác không ($\pm1$) bằng thuật toán kiểu Fisher--Yates
+    (hoán vị các vị trí từ $i=207$ tới $255$).
+\end{itemize}
+
+Ngoài ra \texttt{kyber\_parse} đảm nhận việc sinh ma trận $\mathbf{A}$ cho Kyber từ dòng
+SHAKE128. Đầu ra của các khối lấy mẫu đi qua FIFO hệ số (coeff[22:0]) trước khi ghi vào
+\texttt{poly\_ram}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod,sh, align=center] (sh) at (0,0) {\texttt{keccak\_top}\\(SHAKE vắt)};
+\node[mod, align=center] (sr) at (3.0,0) {Thanh ghi dịch\\(tích lũy bit)};
+\node[mod, align=center] (ex) at (6.2,0) {Trích + kiểm tra\\accept / reject};
+\node[mod, align=center] (fifo) at (9.0,0) {FIFO\\hệ số};
+\node[mod,sh, align=center] (ram) at (11.3,0) {\texttt{poly\_ram}};
+\draw[dat] (sh) -- node[above,font=\tiny]{word 32b} (sr);
+\draw[dat] (sr) -- (ex);
+\draw[dat] (ex) -- node[above,font=\tiny]{coeff[22:0]} (fifo);
+\draw[dat] (fifo) -- (ram);
+\draw[ctl] (sr.south) to[out=-120,in=-60] node[below,font=\tiny]{yêu cầu word khi cạn bit} (sh.south);
+\end{tikzpicture}
+\caption{Mô hình dòng (streaming) của các khối lấy mẫu: tiêu thụ word từ SHAKE, tích lũy bit, trích và kiểm tra hệ số rồi ghi qua FIFO vào \texttt{poly\_ram}.}
+\label{fig:sampler}
+\end{figure}
+
+\subsection{Khối NTT hợp nhất}
+
+Khối NTT là nơi thể hiện rõ nhất ý tưởng hợp nhất. Nó gồm bốn thành phần:
+\texttt{mont\_mul} (nhân Montgomery), \texttt{butterfly} (đơn vị bướm),
+\texttt{twiddle\_rom} (ROM hệ số xoay) và \texttt{ntt\_core} (điều khiển + bộ nhớ hệ số).
+
+\textbf{Nhân Montgomery (\texttt{mont\_mul}).} Đây là khối tổ hợp tính
+$a\cdot b\cdot R^{-1} \bmod q$, chọn trường bằng tín hiệu \texttt{mode}:
+
+\begin{itemize}
+    \item Kyber: $R=2^{16}$, $q=3329$, $\mathrm{QINV}=-3327 \bmod 2^{16}$; đường rút gọn
+    dùng số 16-bit.
+    \item Dilithium: $R=2^{32}$, $q=8380417$, $\mathrm{QINV}=58728449 \bmod 2^{32}$; đường
+    rút gọn dùng số 32-bit (nhân $23\times23$ ánh xạ vào DSP48).
+\end{itemize}
+
+\textbf{Đơn vị bướm (\texttt{butterfly}).} Dùng chung cho cả hai chế độ NTT (Cooley--Tukey,
+\texttt{gs}=0) và INTT (Gentleman--Sande, \texttt{gs}=1). Với CT: $t=\zeta\cdot b$ (qua
+\texttt{mont\_mul}), $a_{out}=a+t$, $b_{out}=a-t$. Với GS: $a_{out}=a+b$,
+$b_{out}=\zeta\cdot(b-a)$. Hình~\ref{fig:butterfly} minh họa đơn vị bướm ở chế độ CT.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node (a) at (0,1.6) {$a=r[j]$};
+\node (b) at (0,0.2) {$b=r[j{+}len]$};
+\node[draw, minimum width=11mm, minimum height=7mm, align=center] (m) at (2.3,0.2) {$\times\,\zeta$};
+\node[draw,circle,inner sep=1.3pt] (p) at (4.8,1.6) {$+$};
+\node[draw,circle,inner sep=1.3pt] (s) at (4.8,0.2) {$-$};
+\node (ao) at (6.8,1.6) {$a_{out}$};
+\node (bo) at (6.8,0.2) {$b_{out}$};
+\draw[->] (b) -- (m);
+\draw[->] (a) -- (p);
+\draw[->] (a) -- (s);
+\draw[->] (m) -- (p);
+\draw[->] (m) -- (s);
+\draw[->] (p) -- (ao);
+\draw[->] (s) -- (bo);
+\node[font=\tiny] at (2.3,-0.6) {$t=\zeta\!\cdot\!b$ qua \texttt{mont\_mul}};
+\end{tikzpicture}
+\caption{Đơn vị bướm (\texttt{butterfly}) ở chế độ Cooley--Tukey: $a_{out}=a+t$, $b_{out}=a-t$ với $t=\zeta\cdot b$. Chế độ Gentleman--Sande (INTT) dùng chung phần cứng, chỉ đổi toán hạng.}
+\label{fig:butterfly}
+\end{figure}
+
+\textbf{ROM hệ số xoay (\texttt{twiddle\_rom}).} Chứa \textbf{hai bảng} nạp từ file
+\texttt{.mem}: \texttt{krom} (128 giá trị, Kyber) và \texttt{drom} (256 giá trị,
+Dilithium); chọn theo \texttt{mode}. Các giá trị được lưu sẵn ở miền Montgomery, trích tự
+động từ mã tham chiếu pq-crystals (không chép tay).
+
+\textbf{Lõi NTT (\texttt{ntt\_core}).} Chứa hai bộ nhớ hệ số \texttt{mem\_a}, \texttt{mem\_b}
+($256\times32$-bit) và một FSM 8 trạng thái (IDLE, WAIT, BUTTER, FMUL, PMUL, BM\_LOAD, BM,
+DONE) thực thi bốn phép: NTT, INTT, nhân điểm (PMUL) và chuyển miền Montgomery (TOMONT).
+Điểm khác biệt giữa hai thuật toán được xử lý tại đây: Kyber dùng NTT \textit{không hoàn
+toàn} 7 tầng với \textit{basemul} bậc hai, còn Dilithium dùng NTT \textit{hoàn toàn} 8 tầng
+với nhân điểm từng hệ số; hệ số chuẩn hóa cuối INTT cũng khác nhau giữa hai thuật toán.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod, align=center] (ma) at (0,1.1) {\texttt{mem\_a}\\256$\times$32};
+\node[mod, align=center] (mb) at (0,-0.4) {\texttt{mem\_b}\\256$\times$32};
+\node[mod,sh, align=center] (bf) at (4.3,0.35) {\texttt{butterfly}\\(+ \texttt{mont\_mul})};
+\node[mod, align=center] (trom) at (4.3,2.3) {\texttt{twiddle\_rom} ($\zeta$)};
+\node[mod, align=center] (fsm) at (4.3,-1.7) {NTT FSM + address gen\\(NTT/INTT/PMUL/TOMONT)};
+\draw[dat] (ma) -- node[above,font=\tiny]{$a$} (bf);
+\draw[dat] (mb) -- node[below,font=\tiny]{$b$} (bf);
+\draw[dat] (trom) -- node[right,font=\tiny]{$\zeta$} (bf);
+\draw[dat] (bf.north west) to[out=150,in=-20] node[above,font=\tiny]{ghi lại} (ma.east);
+\draw[ctl] (fsm) -- (bf);
+\end{tikzpicture}
+\caption{Sơ đồ khối \texttt{ntt\_core}: FSM lần lượt đọc cặp hệ số từ bộ nhớ, lấy $\zeta$ từ \texttt{twiddle\_rom}, tính qua \texttt{butterfly} rồi ghi kết quả trở lại.}
+\label{fig:nttcore}
+\end{figure}
+
+\subsection{Khối số học đa thức và mã hóa/giải mã}
+
+\textbf{ALU đa thức (\texttt{poly\_alu}).} Thực hiện bốn phép theo từng hệ số trên
+\texttt{poly\_ram}: ADD, SUB, COPY, NEG $\bmod\,q$, dùng chung cho cả hai $q$ (chọn bằng
+\texttt{algo\_mode}). Mỗi hệ số xử lý theo ba pha do BRAM đồng bộ có độ trễ đọc: READ (đọc
+hai toán hạng ở hai cổng), WAIT (chờ dữ liệu ổn định), WRITE (tính và ghi kết quả); tổng
+cộng 768 chu kỳ cho 256 hệ số.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod, align=center] (pa) at (0,0.8) {Port A: đọc $a[i]$};
+\node[mod, align=center] (pb) at (0,-0.8) {Port B: đọc $b[i]$};
+\node[mod, align=center] (alu) at (3.6,0) {$\pm \bmod q$\\(ADD/SUB/\\COPY/NEG)};
+\node[mod,sh, align=center] (wr) at (7.0,0) {Port A: ghi $dst[i]$};
+\draw[dat] (pa) -- (alu);
+\draw[dat] (pb) -- (alu);
+\draw[dat] (alu) -- (wr);
+\node[font=\tiny] at (0,-1.8) {Pha READ};
+\node[font=\tiny] at (3.6,-1.8) {WAIT $\to$ WRITE};
+\node[font=\tiny] at (7.0,-1.8) {ghi kết quả};
+\end{tikzpicture}
+\caption{Luồng ba pha (READ/WAIT/WRITE) của \texttt{poly\_alu} trên BRAM hai cổng: đọc hai toán hạng, tính theo từng hệ số $\bmod\,q$, rồi ghi về \texttt{poly\_ram}.}
+\label{fig:polyalu}
+\end{figure}
+
+\textbf{Làm tròn Dilithium (\texttt{dil\_round}).} Hiện thực các hàm làm tròn ở mức hệ số
+của ML-DSA, chọn bằng \texttt{mode} 3-bit (Bảng~\ref{tab:round-modes}). Với Power2Round và
+Decompose, khối xuất \textbf{hai} giá trị cho mỗi đầu vào ($r_1$ rồi $r_0$, báo bằng
+\texttt{r0\_phase}).
+
+\begin{table}[H]
+\centering
+\caption{Các chế độ của khối làm tròn \texttt{dil\_round}.}
+\label{tab:round-modes}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{mode} & \textbf{Phép} & \textbf{Ghi chú} \\
+\hline
+000 & Power2Round   & $D=13$; $(r_1,r_0)$ \\
+\hline
+001 & Decompose\_32 & $\alpha=2\gamma_2$, $\gamma_2=(q{-}1)/32$ \\
+\hline
+010 & Decompose\_88 & $\gamma_2=(q{-}1)/88$ \\
+\hline
+011 & HighBits\_32  & chỉ $r_1$ \\
+\hline
+100 & LowBits\_32   & chỉ $r_0$ \\
+\hline
+101 & MakeHint      & sinh bit gợi ý (hint) \\
+\hline
+110 & UseHint\_32   & hiệu chỉnh $r_1$ theo hint \\
+\hline
+111 & UseHint\_88   & hiệu chỉnh $r_1$ theo hint \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Codec.} \texttt{dil\_codec} xử lý đóng/mở gói hệ số của Dilithium với 8 chế độ:
+$t_0$ (13-bit), $t_1$ (10-bit), $s$ ($\eta{=}2$: 3-bit / $\eta{=}4$: 4-bit), $w_1$ (6 hoặc
+4-bit), $z$ ($\gamma_1{=}2^{17}$: 18-bit / $\gamma_1{=}2^{19}$: 20-bit). \texttt{kyber\_compress}
+thực hiện nén/giải nén của Kyber theo công thức $\mathrm{Compress}_q(x,d)$ bằng rút gọn
+Barrett (hằng $V=20159=\lceil 2^{26}/q\rceil$) cho $d\in\{1,4,5,10,11\}$. Hai khối
+\texttt{bit\_pack}/\texttt{bit\_unpack} đảm nhận việc đóng gói hệ số thành chuỗi word
+32-bit và ngược lại, phục vụ trao đổi qua AXI.
+
+\subsection{Tích hợp lõi và driver PYNQ}
+
+Module \texttt{unified\_top} nối toàn bộ các khối trên quanh \texttt{poly\_ram}; mỗi FSM
+điều khiển (Chương~3) phát lệnh tới các khối này qua giao diện thống nhất và nhận lại tín
+hiệu hoàn thành. Để đưa lên bo mạch, \texttt{pqc\_axi\_wrapper} bọc \texttt{pqc\_top} thành
+một IP AXI4-Lite chuẩn Xilinx: nó đổi tên cổng sang chuẩn \texttt{s\_axi\_*} và gắn các
+thuộc tính \texttt{X\_INTERFACE\_INFO}/\texttt{X\_INTERFACE\_PARAMETER} để Vivado IP
+Integrator tự nhận diện giao diện và chạy ``Run Connection Automation'' nối thẳng với PS.
+
+Phần mềm điều khiển là \texttt{pqc\_driver.py} chạy trên PYNQ-for-Kria. Driver truy cập
+bản đồ thanh ghi của lõi qua MMIO với đúng các offset đã định nghĩa trong
+\texttt{axi\_lite\_pqc.v} (CTRL, STATUS, SEED, MEM, CTILDE) và tuân thủ giao thức: đặt
+\texttt{OP\_SEL} trước (ghi CTRL, chưa START), nạp seed/MEM, rồi mới START -- vì việc định
+tuyến \texttt{seed\_wr}/\texttt{mem\_we} phụ thuộc vào \texttt{op\_sel} hiện tại. Driver
+đóng gói mỗi thao tác thành một hàm Python (ví dụ \texttt{kyber\_keygen}, \texttt{dil\_sign}),
+giúp kiểm thử toàn hệ thống từ Jupyter mà không cần viết trình điều khiển ở mức nhân Linux.
+
+\newpage
+% =====================================================================
+% CHƯƠNG 5
+% =====================================================================
+\section{Mô phỏng, kiểm thử và đánh giá}
+
+\subsection{Phương pháp kiểm thử}
+\label{sec:pp-kiemthu}
+
+Toàn bộ thiết kế được kiểm thử ở mức mô phỏng chức năng (behavioral simulation)
+bằng công cụ \textbf{AMD Vivado Simulator (XSim) 2025.2}, với thư viện
+\textbf{UVM 1.2} tích hợp sẵn. Dữ liệu tham chiếu (golden) được sinh từ cài đặt
+chuẩn \textit{pq-crystals} của NIST cho Kyber (ML-KEM, FIPS~203) và Dilithium
+(ML-DSA, FIPS~204).
+
+Nhóm sử dụng \textbf{hai phương pháp bổ trợ}, phân chia theo \textit{mục đích}
+chứ không theo kích thước khối:
+
+\begin{enumerate}
+    \item \textbf{Testbench định hướng (directed -- Known-Answer Test, KAT).}
+    Mỗi đối tượng được nạp một bộ đầu vào \emph{đã biết trước}, cho chạy, rồi so
+    sánh đầu ra với golden theo kiểu \emph{bit-exact} (đối chiếu theo modulo $q$).
+    Đây là nền tảng kiểm thử, áp dụng ở cả ba mức: khối con, khối chức năng và
+    toàn hệ thống (6 thao tác qua giao diện AXI4-Lite). Phương pháp này chứng minh
+    tính đúng \emph{tuyệt đối} đối với các vector đã chọn.
+
+    \item \textbf{UVM với kích thích ngẫu nhiên có ràng buộc (constrained-random).}
+    Với các khối có không gian đầu vào lớn, vài vector cố định là chưa đủ. Nhóm
+    xây dựng môi trường UVM đầy đủ (\textit{sequence item, sequencer, driver,
+    monitor, scoreboard, agent} cùng \textit{functional coverage}). Thay vì golden
+    cố định, scoreboard kiểm tự động trên dữ liệu ngẫu nhiên bằng \emph{mô hình
+    tham chiếu} hoặc \emph{tính chất bất biến} của thuật toán.
+\end{enumerate}
+
+Kiểm thử được tổ chức theo \textbf{ba mức}: (i)~mức khối con (từng module như
+\texttt{butterfly}, sampler, codec\ldots), (ii)~mức lõi điều khiển (sáu FSM) và
+(iii)~mức hệ thống (toàn bộ \texttt{pqc\_top} qua AXI4-Lite). Ở mọi mức, một phép
+thử được xem là \textbf{ĐẠT (PASS)} khi mọi hệ số (hoặc byte) đầu ra khớp đúng giá
+trị tham chiếu theo modulo $q$ -- tức \emph{bit-exact} -- và không phát sinh lỗi;
+riêng môi trường UVM còn yêu cầu đạt 100\% độ phủ nhóm (group coverage).
+Hình~\ref{fig:goldenflow} minh họa luồng sinh và đối chiếu vector golden.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod, text width=26mm] (A) at (0,0) {pq-crystals\\(C/Python chuẩn NIST)};
+\node[mod, text width=26mm] (B) at (3.8,0) {\texttt{gen\_*\_vectors.py}};
+\node[mod, text width=20mm] (C) at (7.4,0) {Vector golden\\(.hex)};
+\node[mod,sh, align=center] (dut) at (7.4,-2.1) {DUT (RTL)};
+\node[mod, text width=18mm] (cmp) at (10.5,-1.05) {So khớp\\bit-exact};
+\node[mod, align=center] (vd) at (13.0,-1.05) {PASS / FAIL};
+\draw[dat] (A) -- (B);
+\draw[dat] (B) -- (C);
+\draw[dat] (C) -- node[left,font=\tiny]{nạp input} (dut);
+\draw[dat] (dut) -- node[below,font=\tiny]{đầu ra DUT} (cmp);
+\draw[dat] (C) -- node[above,font=\tiny]{giá trị kỳ vọng} (cmp);
+\draw[dat] (cmp) -- (vd);
+\end{tikzpicture}
+\caption{Luồng kiểm thử theo golden model: vector tham chiếu được sinh từ cài đặt chuẩn pq-crystals (NIST), nạp vào DUT và so khớp bit-exact với giá trị kỳ vọng.}
+\label{fig:goldenflow}
+\end{figure}
+
+UVM được áp dụng \emph{có chọn lọc} cho hai khối tiêu biểu -- bộ lấy mẫu loại bỏ
+\texttt{rej\_uniform} và lõi biến đổi \texttt{ntt\_core} -- nơi kích thích ngẫu
+nhiên thực sự làm tăng độ tin cậy. Các khối đơn giản, tất định hoặc đã được phủ
+tốt bởi kiểm thử mức trên vẫn dùng testbench định hướng; UVM hoá những khối này
+chỉ làm tăng khối lượng mã mà không tăng tương xứng độ bao phủ.
+
+\begin{table}[H]
+\centering
+\caption{Phân tầng kiểm thử trong đồ án}
+\label{tab:phantang}
+\begin{tabular}{|p{8.3cm}|c|c|}
+\hline
+\textbf{Đối tượng kiểm thử} & \textbf{TB directed} & \textbf{UVM} \\
+\hline
+Khối con (butterfly, mont\_mul, keccak, codec, các sampler, poly\_alu\ldots) & $\checkmark$ & -- \\
+\hline
+Khối \texttt{ntt\_core}, sampler \texttt{rej\_uniform} & $\checkmark$ & $\checkmark$ \\
+\hline
+6 thao tác end-to-end (toàn hệ thống, qua AXI4-Lite) & $\checkmark$ & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Cơ chế kiểm trong UVM.}
+Hai môi trường UVM dùng hai cách kiểm khác nhau, đều \emph{không} cần viết lại
+thuật toán làm mô hình tham chiếu phần mềm:
+\begin{itemize}
+    \item \texttt{rej\_uniform}: driver đóng vai nguồn dữ liệu SHAKE, scoreboard
+    dùng \emph{mô hình tham chiếu byte-exact} (gom từng nhóm 3 byte, xoá bit~23,
+    chấp nhận nếu $<q$) để dự đoán chuỗi hệ số và so khớp đầu ra DUT.
+    \item \texttt{ntt\_core}: kết hợp (a)~kiểm \emph{golden} cho NTT xuôi trên
+    vector chuẩn và (b)~kiểm \emph{round-trip} NTT$\rightarrow$INTT trên đa thức
+    ngẫu nhiên. Vì NTT rồi INTT trả về bản gốc nhân một hằng số Montgomery cố
+    định, scoreboard kiểm $R=c\cdot P \pmod q$ bằng phép nhân chéo
+    $R[i]\cdot P[k]\equiv R[k]\cdot P[i]$ -- không cần biết hằng số $c$ và không
+    cần mô hình NTT phần mềm.
+\end{itemize}
+
+Kiến trúc chung của một môi trường UVM trong đồ án được minh họa ở
+Hình~\ref{fig:uvmenv}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\scriptsize]
+\node[mod] (seq) at (0,2) {Sequence};
+\node[mod] (sqr) at (2.3,2) {Sequencer};
+\node[mod] (drv) at (4.7,2) {Driver};
+\node[mod, align=center] (iff) at (7.3,2) {Interface\\(AXI4-Lite)};
+\node[mod,sh, align=center] (dut) at (10.3,2) {DUT\\(\texttt{pqc\_top}/khối)};
+\node[mod] (mon) at (8.8,0.3) {Monitor};
+\node[mod, align=center] (rm) at (2.2,-1.1) {Mô hình\\tham chiếu};
+\node[mod] (sb) at (5.4,-1.1) {Scoreboard};
+\node[mod, align=center] (cov) at (9.2,-1.1) {Functional\\coverage};
+\node[mod] (vd) at (5.4,-2.6) {PASS / FAIL};
+\draw[dat] (seq)--(sqr);
+\draw[dat] (sqr)--(drv);
+\draw[dat] (drv)-- node[above,font=\tiny]{gói AXI} (iff);
+\draw[dat] (iff)--(dut);
+\draw[dat] (dut) -- (mon);
+\draw[dat] (mon) -- (sb);
+\draw[dat] (rm) -- (sb);
+\draw[dat] (mon) -- (cov);
+\draw[dat] (sb) -- (vd);
+\node[bwcont, fit=(seq)(dut)(mon)(rm)(cov)(vd)] (env) {};
+\node[anchor=north west, font=\tiny] at (env.north west) {Môi trường UVM (\texttt{uvm\_test\_top.env})};
+\end{tikzpicture}
+\caption{Kiến trúc môi trường UVM: sequence/sequencer/driver tạo kích thích qua interface AXI vào DUT; monitor quan sát rồi cấp cho scoreboard (so với mô hình tham chiếu) và khối thu độ phủ chức năng.}
+\label{fig:uvmenv}
+\end{figure}
+
+\subsection{Kết quả mô phỏng chức năng}
+\label{sec:kq-mophong}
+
+\paragraph{Kiểm thử mức khối con.}
+Các khối con được kiểm bằng testbench định hướng với vector golden từ pq-crystals,
+gồm: lõi biến đổi (\texttt{butterfly}, \texttt{mont\_mul}), hàm băm
+(\texttt{keccak\_top}: SHAKE128/256, SHA3-256/512), mã hoá/giải mã hệ số
+(\texttt{bit\_pack}, \texttt{bit\_unpack}, \texttt{kyber\_compress},
+\texttt{dil\_codec}), các bộ lấy mẫu (\texttt{cbd\_sampler},
+\texttt{rej\_uniform}, \texttt{rej\_bounded}, \texttt{sample\_in\_ball},
+\texttt{expand\_mask}) và số học đa thức (\texttt{poly\_alu}, \texttt{dil\_round},
+\texttt{poly\_ram}). Tất cả cho kết quả khớp bit-exact với golden.
+
+\paragraph{Kiểm thử end-to-end 6 thao tác.}
+Sáu thao tác được kiểm qua giao diện AXI4-Lite trên \texttt{pqc\_top}: phần mềm
+(mô phỏng vai trò PS) nạp đầu vào qua thanh ghi, kích hoạt, chờ cờ \texttt{done},
+rồi đọc kết quả ra so với golden. Toàn bộ chạy trên Vivado XSim 2025.2.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm thử end-to-end 6 thao tác}
+\label{tab:6thaotac}
+\begin{tabular}{|c|l|l|c|}
+\hline
+\textbf{\#} & \textbf{Thao tác} & \textbf{Đầu ra được kiểm} & \textbf{Kết quả} \\
+\hline
+1 & Kyber KeyGen     & khoá công khai $\hat t$, khoá bí mật $\hat s$ & PASS \\
+\hline
+2 & Kyber Encrypt    & bản mã $u$, $v$                               & PASS \\
+\hline
+3 & Kyber Decrypt    & bản tin 32 byte khôi phục                     & PASS \\
+\hline
+4 & Dilithium KeyGen & đa thức khoá công khai $t_1$                   & PASS \\
+\hline
+5 & Dilithium Sign   & chữ ký $z[0\ldots4]$, $\tilde c$              & PASS \\
+\hline
+6 & Dilithium Verify & chấp nhận chữ ký hợp lệ                        & PASS \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Kiểm thử UVM mức khối.}
+Hai môi trường UVM chạy trên Vivado XSim 2025.2, kết quả tóm tắt ở
+Bảng~\ref{tab:uvm}.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả hai môi trường UVM mức khối}
+\label{tab:uvm}
+\begin{tabular}{|l|l|l|c|}
+\hline
+\textbf{Khối (DUT)} & \textbf{Kích thích} & \textbf{Cách kiểm} & \textbf{Kết quả} \\
+\hline
+\texttt{rej\_uniform} & golden / ngẫu nhiên / & mô hình tham chiếu & PASS \\
+                      & ép loại bỏ            & byte-exact          & (3 chế độ) \\
+\hline
+\texttt{ntt\_core}    & 8 vector golden +     & golden + round-trip & PASS \\
+                      & đa thức ngẫu nhiên    & $R=c\cdot P$        & (2048 hệ số \\
+                      &                       &                     & + 6 round-trip) \\
+\hline
+\end{tabular}
+\end{table}
+
+Cụ thể, môi trường UVM cho \texttt{ntt\_core} kiểm đúng \textbf{2048 hệ số} golden
+(4 vector $\times$ 2 chế độ Kyber/Dilithium) và \textbf{6 lượt round-trip} ngẫu
+nhiên; môi trường cho \texttt{rej\_uniform} chạy ba chế độ (golden, ngẫu nhiên,
+ép-loại-bỏ) với $0$ lỗi UVM.
+
+\paragraph{Lỗi phát hiện trong quá trình kiểm thử.}
+Quá trình đưa thiết kế lên môi trường mô phỏng chặt chẽ hơn (XSim) đã phát hiện
+và sửa hai lỗi tiềm ẩn mà trình mô phỏng dễ tính trước đó bỏ qua:
+\begin{itemize}
+    \item \textbf{\texttt{pqc\_top.v} -- dùng tín hiệu trước khi khai báo.} Ba
+    \texttt{wire} được nối trong instantiation khối AXI trước khi được khai báo,
+    khiến XSim tạo net ngầm 1-bit rồi báo xung đột. Đây là lỗi \emph{tính khả
+    chuyển} (ảnh hưởng cả quá trình tổng hợp); đã sửa bằng cách dời khai báo lên
+    trước và tách phép gán xuống sau.
+    \item \textbf{Watchdog timeout của testbench -- tràn số 32-bit.} Biểu thức
+    thời gian chờ \texttt{CLK*300000000} bị tính trong 32-bit và tràn thành số
+    âm, khiến mô phỏng kết thúc tức thời tại thời điểm $0$. Đã sửa bằng hằng số
+    64-bit.
+\end{itemize}
+
+\paragraph{Độ phủ chức năng (functional coverage).}
+Hai môi trường UVM được biên dịch kèm cờ \texttt{+define+PQC\_FCOV} để thu độ phủ
+chức năng (functional coverage), báo cáo bằng tiện ích \texttt{xcrg} của Vivado.
+Sau khi tinh chỉnh -- thu hẹp coverpoint về đúng phạm vi kiểm, đánh dấu các tổ hợp
+bất khả thi bằng \texttt{ignore\_bins}, và bổ sung kích thích để đóng các bin còn
+trống -- cả hai môi trường đạt \textbf{100\%} độ phủ nhóm (group coverage), xem
+Bảng~\ref{tab:coverage}.
+
+\begin{table}[H]
+\centering
+\caption{Độ phủ chức năng của hai môi trường UVM}
+\label{tab:coverage}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Môi trường} & \textbf{Nhóm phủ : điểm phủ (coverpoint/cross)} & \textbf{Độ phủ} \\
+\hline
+\texttt{ntt\_core}    & cg\_run : mode, op, mode$\times$op              & 100\% \\
+\hline
+\texttt{rej\_uniform} & cg\_cand : accept, vband, accept$\times$vband   & 100\% \\
+                      & cg\_run : nrej                                  & 100\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Các \texttt{ignore\_bins} được sử dụng đúng phương pháp luận, để loại khỏi mục tiêu
+phủ những điểm \emph{bất khả thi về mặt thuật toán}: ở cross
+\texttt{accept $\times$ vband} của bộ lấy mẫu, bốn tổ hợp (hệ số bị loại mà lại nằm
+trong dải giá trị hợp lệ, hoặc hệ số được nhận mà lại nằm trong dải loại-bỏ) không
+bao giờ xảy ra. Coverpoint \texttt{op} của \texttt{ntt\_core} được giới hạn ở
+\{NTT, INTT\} đúng phạm vi môi trường (các phép PMUL/TOMONT thuộc phần mở rộng sau).
+Để đóng bin \texttt{nrej.many} (số hệ số bị loại $>50$ trong một lần chạy), một kịch
+thích ``reject nặng'' được bổ sung, tạo $86$ hệ số bị loại trên một lần lấy mẫu.
+
+\subsection{Đánh giá}
+\label{sec:danhgia}
+Về mặt chức năng, thiết kế đã được kiểm chứng đầy đủ: cả sáu thao tác của bộ tăng
+tốc hợp nhất Kyber + Dilithium cho kết quả đúng bit-exact so với golden model
+chuẩn pq-crystals, đồng thời hai khối cốt lõi (bộ lấy mẫu \texttt{rej\_uniform} và
+lõi \texttt{ntt\_core}) được kiểm sâu thêm bằng UVM với kích thích ngẫu nhiên có
+ràng buộc và đạt 100\% độ phủ chức năng. Phương pháp kiểm thử phân tầng (directed +
+UVM) giúp cân bằng giữa độ tin cậy và công sức phát triển, và trong quá trình đó đã
+phát hiện, sửa được các lỗi tiềm ẩn về tính khả chuyển của thiết kế.
+
+Trong phạm vi đồ án, việc kiểm chứng dừng ở mức mô phỏng chức năng. Bước tổng hợp
+phần cứng thực tế trên Kria KV260 (thu thập LUT/FF/DSP/BRAM, $F_{max}$) và so sánh
+định lượng về diện tích--hiệu năng với các công trình liên quan được xác định là
+hướng phát triển tiếp theo (xem Chương~6).
+
+\newpage
+% =====================================================================
+% CHƯƠNG 6
+% =====================================================================
+\section{Kết luận}
+
+Đồ án đã thiết kế, hiện thực và kiểm chứng một bộ tăng tốc phần cứng \textbf{hợp
+nhất} cho hai thuật toán mật mã hậu lượng tử chuẩn NIST -- Kyber (ML-KEM) và
+Dilithium (ML-DSA) -- trên nền FPGA, với trọng tâm là dùng chung đường dữ liệu để
+tiết kiệm tài nguyên. Chương này tổng kết kết quả đạt được, nêu các hạn chế và đề
+xuất hướng phát triển.
+
+\subsection{Kết quả đạt được}
+
+\begin{itemize}
+    \item \textbf{Kiến trúc hợp nhất hoàn chỉnh.} Xây dựng một đường dữ liệu dùng
+    chung (\texttt{unified\_top}) hỗ trợ đầy đủ \textbf{sáu thao tác} (Kyber
+    KeyGen/Encrypt/Decrypt và Dilithium KeyGen/Sign/Verify), trong đó khối NTT và
+    khối Keccak/SHAKE -- hai thành phần tốn tài nguyên nhất -- chỉ được hiện thực
+    \textit{một lần} cho cả hai thuật toán, chọn chế độ bằng tín hiệu \texttt{mode}
+    trên datapath 23-bit dùng chung.
+    \item \textbf{Đầy đủ các khối chức năng.} Hiện thực và tích hợp lõi NTT
+    (butterfly CT/GS, nhân Montgomery, ROM hệ số xoay), engine Keccak/SHAKE, năm bộ
+    lấy mẫu, các khối codec, ALU đa thức và khối làm tròn Dilithium, tất cả chia sẻ
+    bộ nhớ đa thức \texttt{poly\_ram}.
+    \item \textbf{Tích hợp hệ thống.} Thiết kế giao tiếp AXI4-Lite với bản đồ thanh
+    ghi đầy đủ, điều khiển bằng sáu máy trạng thái (dồn kênh theo \texttt{op\_sel}),
+    đóng gói thành IP chuẩn Xilinx (\texttt{pqc\_axi\_wrapper}) và cung cấp driver
+    PYNQ để điều khiển từ bộ xử lý.
+    \item \textbf{Kiểm chứng chức năng vững chắc.} Cả sáu thao tác đạt kết quả đúng
+    \textit{bit-exact} so với mô hình chuẩn pq-crystals qua cả mức FSM lẫn mức
+    AXI4-Lite; hai khối cốt lõi (\texttt{rej\_uniform}, \texttt{ntt\_core}) được
+    kiểm sâu bằng UVM với kích thích ngẫu nhiên có ràng buộc, đạt 100\% độ phủ chức
+    năng. Quá trình kiểm thử còn phát hiện và sửa được các lỗi tiềm ẩn về tính khả
+    chuyển của thiết kế.
+\end{itemize}
+
+\subsection{Hạn chế}
+
+\begin{itemize}
+    \item \textbf{Chưa tổng hợp thực tế trên bo mạch.} Thiết kế mới dừng ở mức mô
+    phỏng chức năng; chưa chạy synthesis/implementation trên Kria KV260 nên chưa có
+    số liệu tài nguyên (LUT/FF/DSP/BRAM), tần số hoạt động tối đa ($F_{max}$) và
+    công suất -- do đó cũng chưa thực hiện được so sánh định lượng với các công
+    trình liên quan.
+    \item \textbf{Phạm vi tham số còn hẹp.} Mới hỗ trợ một mức bảo mật cho mỗi
+    thuật toán (Kyber-768 và Dilithium-3), chưa mở rộng sang các mức khác.
+    \item \textbf{Hiệu năng chưa được tối ưu.} Đường dữ liệu xử lý chủ yếu tuần tự,
+    chưa khai thác pipeline sâu hay nhiều làn butterfly song song; dữ liệu trao đổi
+    qua AXI4-Lite memory-mapped, chưa dùng DMA/AXI-Stream cho khối dữ liệu lớn.
+    \item \textbf{UVM mới áp dụng chọn lọc.} Môi trường constrained-random hiện chỉ
+    bao hai khối tiêu biểu, chưa phủ toàn hệ thống.
+\end{itemize}
+
+\subsection{Hướng phát triển}
+
+\begin{itemize}
+    \item \textbf{Triển khai thực tế trên KV260.} Chạy tổng hợp và hiện thực trên
+    Vivado để thu các số liệu LUT/FF/DSP/BRAM, $F_{max}$ và công suất; kiểm thử
+    trên bo mạch qua PYNQ; từ đó so sánh định lượng (diện tích, thông lượng, năng
+    lượng) với các công trình hợp nhất như KaLi và các thiết kế Kyber/Dilithium
+    riêng lẻ.
+    \item \textbf{Tối ưu hiệu năng.} Pipeline hóa sâu khối NTT/butterfly, tăng mức
+    song song, chia sẻ theo thời gian (time-multiplexing) triệt để hơn, và chuyển
+    sang AXI4-Stream kết hợp DMA để giảm nghẽn băng thông.
+    \item \textbf{Mở rộng mức bảo mật.} Tham số hóa để hỗ trợ thêm Kyber-512/1024
+    và Dilithium-2/5 trên cùng kiến trúc.
+    \item \textbf{Tăng cường an toàn.} Bổ sung các biện pháp chống tấn công kênh kề
+    (thời gian hằng, masking) cho các khối nhạy cảm.
+    \item \textbf{Mở rộng kiểm chứng.} Nâng môi trường UVM lên mức toàn hệ thống và
+    tăng độ phủ chức năng cho nhiều khối hơn.
+\end{itemize}
+
+Tóm lại, đồ án đã chứng minh tính khả thi của việc hiện thực \textbf{một} lõi phần
+cứng dùng chung cho cả cơ chế trao đổi khóa và chữ ký số hậu lượng tử, với toàn bộ
+chức năng được kiểm chứng chặt chẽ. Kết quả này là nền tảng vững chắc để tiếp tục
+đưa thiết kế lên bo mạch thực và tối ưu cho các ứng dụng mật mã hậu lượng tử trên
+thiết bị biên.
+
+% ================= TÀI LIỆU THAM KHẢO =================
+\clearpage
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+
+\bibitem{fips203} National Institute of Standards and Technology,
+\textit{Module-Lattice-Based Key-Encapsulation Mechanism Standard (FIPS 203)}, 2024.
+
+\bibitem{fips204} National Institute of Standards and Technology,
+\textit{Module-Lattice-Based Digital Signature Standard (FIPS 204)}, 2024.
+
+\bibitem{fips202} National Institute of Standards and Technology,
+\textit{SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions
+(FIPS 202)}, 2015.
+
+\end{thebibliography}
+
+\end{document}

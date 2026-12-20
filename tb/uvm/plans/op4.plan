@@ -1,0 +1,32 @@
+# Dilithium Sign.
+SELECT 4
+LOAD 0 ../ctrl/vectors/sign_s1_0.hex
+LOAD 1 ../ctrl/vectors/sign_s1_1.hex
+LOAD 2 ../ctrl/vectors/sign_s1_2.hex
+LOAD 3 ../ctrl/vectors/sign_s1_3.hex
+LOAD 4 ../ctrl/vectors/sign_s1_4.hex
+LOAD 5 ../ctrl/vectors/sign_s2_0.hex
+LOAD 6 ../ctrl/vectors/sign_s2_1.hex
+LOAD 7 ../ctrl/vectors/sign_s2_2.hex
+LOAD 8 ../ctrl/vectors/sign_s2_3.hex
+LOAD 9 ../ctrl/vectors/sign_s2_4.hex
+LOAD 10 ../ctrl/vectors/sign_s2_5.hex
+LOAD 11 ../ctrl/vectors/sign_t0_0.hex
+LOAD 12 ../ctrl/vectors/sign_t0_1.hex
+LOAD 13 ../ctrl/vectors/sign_t0_2.hex
+LOAD 14 ../ctrl/vectors/sign_t0_3.hex
+LOAD 15 ../ctrl/vectors/sign_t0_4.hex
+LOAD 16 ../ctrl/vectors/sign_t0_5.hex
+SEED 0 8 ../ctrl/vectors/sign_rho.hex
+SEED 8 8 ../ctrl/vectors/sign_K.hex
+SEED 16 8 ../ctrl/vectors/sign_rnd.hex
+SEED 24 16 ../ctrl/vectors/sign_mu.hex
+START 4
+POLL 10000000
+STATUS 10 10
+CHECK 17 ../ctrl/vectors/sign_exp_z_0.hex
+CHECK 18 ../ctrl/vectors/sign_exp_z_1.hex
+CHECK 19 ../ctrl/vectors/sign_exp_z_2.hex
+CHECK 20 ../ctrl/vectors/sign_exp_z_3.hex
+CHECK 21 ../ctrl/vectors/sign_exp_z_4.hex
+CTILDE 12 ../ctrl/vectors/sign_ctilde.hex

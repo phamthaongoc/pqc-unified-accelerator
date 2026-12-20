@@ -1,0 +1,1 @@
+-L "uvm" -d "PQC_FCOV" -timescale "1ns/1ps" -s "ntt_sim" "ntt_tb_top" 

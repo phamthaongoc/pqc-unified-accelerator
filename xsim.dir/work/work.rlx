@@ -1,0 +1,9 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/AMDDesignTools/2025.2/data/xsim/system_verilog/uvm_include/uvm_macros.svh,1763151256,verilog,,,,,,,,,,,,
+C:/Users/PTNgoc/DACN/rtl/sample/rej_uniform.v,1795978131,systemVerilog,,,,rej_uniform,,uvm,,PQC_FCOV,,,,
+C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_if.sv,1797214740,systemVerilog,,C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_pkg.sv,,rej_uniform_if,,uvm,,PQC_FCOV,,,,
+C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_pkg.sv,1797644841,systemVerilog,C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_tb_top.sv,C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_tb_top.sv,C:/AMDDesignTools/2025.2/data/xsim/system_verilog/uvm_include/uvm_macros.svh,rej_uniform_pkg,,uvm,,PQC_FCOV,,,,
+C:/Users/PTNgoc/DACN/tb/uvm/sampler/rej_uniform_tb_top.sv,1797214740,systemVerilog,,C:/Users/PTNgoc/DACN/rtl/sample/rej_uniform.v,,rej_uniform_tb_top,,uvm,,PQC_FCOV,,,,

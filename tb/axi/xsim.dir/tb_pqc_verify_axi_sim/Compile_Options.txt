@@ -1,0 +1,1 @@
+-timescale "1ns/1ps" -s "tb_pqc_verify_axi_sim" "tb_pqc_verify_axi" 

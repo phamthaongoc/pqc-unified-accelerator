@@ -177,5 +177,5 @@ module tb_pqc_sign_axi;
         $finish;
     end
 
-    initial begin #(CLK*1000000000); $display("HARD TIMEOUT"); $finish; end
+    initial begin #(64'd10000000000); $display("HARD TIMEOUT"); $finish; end
 endmodule

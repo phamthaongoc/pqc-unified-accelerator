@@ -112,5 +112,5 @@ module tb_pqc_kyber_encrypt_axi;
         else              $display("  PQC AXI KYBER ENCRYPT TEST FAILED (%0d)", total_err);
         $finish;
     end
-    initial begin #(CLK*300000000); $display("HARD TIMEOUT"); $finish; end
+    initial begin #(64'd3000000000); $display("HARD TIMEOUT"); $finish; end  // 64-bit: tranh tran 32-bit (3e9 ns)
 endmodule

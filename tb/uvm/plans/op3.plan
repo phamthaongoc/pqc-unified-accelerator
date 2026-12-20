@@ -1,0 +1,18 @@
+# Dilithium KeyGen: check all public t1 and private t0 polynomials.
+SELECT 3
+SEED 0 8 ../ctrl/vectors/dil_seed.hex
+START 3
+POLL 2000000
+STATUS 2 2
+CHECK 17 ../ctrl/vectors/dil_expected_t1_0.hex
+CHECK 18 ../ctrl/vectors/dil_expected_t1_1.hex
+CHECK 19 ../ctrl/vectors/dil_expected_t1_2.hex
+CHECK 20 ../ctrl/vectors/dil_expected_t1_3.hex
+CHECK 21 ../ctrl/vectors/dil_expected_t1_4.hex
+CHECK 22 ../ctrl/vectors/dil_expected_t1_5.hex
+CHECK 23 ../ctrl/vectors/dil_expected_t0_0.hex
+CHECK 24 ../ctrl/vectors/dil_expected_t0_1.hex
+CHECK 25 ../ctrl/vectors/dil_expected_t0_2.hex
+CHECK 26 ../ctrl/vectors/dil_expected_t0_3.hex
+CHECK 27 ../ctrl/vectors/dil_expected_t0_4.hex
+CHECK 28 ../ctrl/vectors/dil_expected_t0_5.hex

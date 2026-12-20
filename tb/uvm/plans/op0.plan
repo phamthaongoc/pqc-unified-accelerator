@@ -1,0 +1,12 @@
+# Kyber KeyGen. Slots match tb_pqc_kyber_keygen_axi.v.
+SELECT 0
+SEED 0 8 ../ctrl/vectors/seed.hex
+START 0
+POLL 5000000
+STATUS 2 2
+CHECK 15 ../ctrl/vectors/expected_t_hat_0.hex
+CHECK 16 ../ctrl/vectors/expected_t_hat_1.hex
+CHECK 17 ../ctrl/vectors/expected_t_hat_2.hex
+CHECK 9 ../ctrl/vectors/expected_s_hat_0.hex
+CHECK 10 ../ctrl/vectors/expected_s_hat_1.hex
+CHECK 11 ../ctrl/vectors/expected_s_hat_2.hex

@@ -37,6 +37,11 @@ module pqc_top #(
     wire [22:0] mem_wdata;
     wire [22:0] mem_rdata;
     wire        core_busy, core_done, core_accept, core_sign_valid, core_rejected;
+    // Declared before u_axi (XSim requires declare-before-use); the two driven
+    // nets are assigned lower down, once s4 / sg_* are in scope.
+    wire [7:0]  core_hint_total;
+    wire [3:0]  ctilde_raddr;        // axi -> sign
+    wire [31:0] core_ctilde_rdata;
 
     axi_lite_pqc #(.ADDR_W(ADDR_W)) u_axi (
         .clk(clk), .resetn(resetn),
@@ -54,9 +59,8 @@ module pqc_top #(
         .core_hint_total(core_hint_total),
         .ctilde_raddr(ctilde_raddr), .ctilde_rdata(core_ctilde_rdata)
     );
-    wire [7:0]  core_hint_total = s4 ? sg_hint_total : 8'd0;
-    wire [3:0]  ctilde_raddr;                                  // axi -> sign
-    wire [31:0] core_ctilde_rdata = s4 ? sg_ctilde_rdata : 32'd0;
+    // core_hint_total / ctilde_raddr / core_ctilde_rdata declared above u_axi;
+    // the two muxed nets are driven below (after s4 / sg_* are declared).
 
     wire rst_n = resetn & ~soft_reset;
 
@@ -264,6 +268,8 @@ module pqc_top #(
     assign core_accept      = s5?vf_accept : 1'b0;
     assign core_sign_valid  = s4?sg_sign_valid : 1'b0;
     assign core_rejected    = s4?sg_rejected : 1'b0;
+    assign core_hint_total   = s4 ? sg_hint_total   : 8'd0;
+    assign core_ctilde_rdata = s4 ? sg_ctilde_rdata : 32'd0;
 
     // control -> unified_top (mux 6 nguồn; nhánh không dùng -> 0)
     // Kyber decrypt (s2) không có kec/sample -> 0; mọi Kyber -> round/ram_b = 0.

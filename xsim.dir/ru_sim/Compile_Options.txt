@@ -1,0 +1,1 @@
+-L "uvm" -d "PQC_FCOV" -timescale "1ns/1ps" -s "ru_sim" "rej_uniform_tb_top" 
