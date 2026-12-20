@@ -1,0 +1,43 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {section}{Lời cảm ơn}{i}{Doc-Start}%
+\contentsline {section}{Tóm tắt}{i}{Doc-Start}%
+\contentsline {chapter}{\numberline {1}Giới thiệu}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Mục tiêu đề tài}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Phạm vi và giới hạn}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Bố cục báo cáo}{3}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Cơ sở lý thuyết}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Tổng quan về mật mã hậu lượng tử}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Thuật toán ML-KEM (Kyber)}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Thuật toán ML-DSA (Dilithium)}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Biến đổi NTT và số học đa thức}{6}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Hàm băm SHA-3/SHAKE và lấy mẫu}{7}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Nền tảng FPGA và giao tiếp AXI4-Lite}{7}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Các công trình liên quan}{8}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Thiết kế kiến trúc hệ thống}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Kiến trúc tổng thể hệ thống}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Kiến trúc hợp nhất và đường dữ liệu dùng chung}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Giao tiếp AXI4-Lite và sơ đồ thanh ghi}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Khối điều khiển và máy trạng thái}{15}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Hiện thực các khối}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Khối Keccak/SHAKE}{17}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Khối lấy mẫu đa thức}{18}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Khối NTT hợp nhất}{19}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Khối số học đa thức và mã hóa/giải mã}{20}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Tích hợp lõi và driver PYNQ}{21}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Mô phỏng, kiểm thử và đánh giá}{22}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Phương pháp kiểm thử}{22}{section.5.1}%
+\contentsline {paragraph}{Cơ chế kiểm trong UVM.}{23}{paragraph*.25}%
+\contentsline {section}{\numberline {5.2}Kết quả mô phỏng chức năng}{24}{section.5.2}%
+\contentsline {paragraph}{Kiểm thử mức khối con.}{24}{paragraph*.27}%
+\contentsline {paragraph}{Kiểm thử end-to-end 6 thao tác.}{24}{paragraph*.28}%
+\contentsline {paragraph}{Kiểm thử UVM mức khối.}{24}{paragraph*.30}%
+\contentsline {paragraph}{Lỗi phát hiện trong quá trình kiểm thử.}{24}{paragraph*.32}%
+\contentsline {paragraph}{Độ phủ chức năng (functional coverage).}{25}{paragraph*.33}%
+\contentsline {section}{\numberline {5.3}Kết quả tổng hợp phần cứng}{25}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Đánh giá}{26}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Kết luận}{27}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Kết quả đạt được}{27}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hạn chế}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hướng phát triển}{28}{section.6.3}%
+\contentsline {section}{Tài liệu tham khảo}{29}{section.6.3}%

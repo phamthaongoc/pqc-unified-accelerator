@@ -20,7 +20,6 @@
     right=2.54cm
 }
 
-\renewcommand{\thesection}{\arabic{section}}
 % ================= TABLE AUTO WRAP / ALIGN =================
 \usepackage{tabularx}
 \usepackage{ragged2e}
@@ -80,17 +79,22 @@
 \setlength{\emergencystretch}{3em}
 \sloppy
 
+\titleformat{\chapter}[hang]
+{\bfseries\fontsize{17pt}{22pt}\selectfont}
+{Chương \thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{17pt}
+
 \titleformat{\section}
 {\bfseries\fontsize{14pt}{16pt}\selectfont}
-{\thesection}{1em}{}
+{\thesection}{0.8em}{}
 
 \titleformat{\subsection}
 {\bfseries\fontsize{13pt}{15pt}\selectfont}
-{\thesubsection}{1em}{}
+{\thesubsection}{0.8em}{}
 
 \titleformat{\subsubsection}
 {\bfseries\fontsize{13pt}{15pt}\selectfont}
-{\thesubsubsection}{1em}{}
+{\thesubsubsection}{0.8em}{}
 
 % ================= CAPTION =================
 \usepackage{caption}
@@ -254,9 +258,9 @@ SHAKE, FPGA, AXI4-Lite, Kria KV260.
 % =====================================================================
 % CHƯƠNG 1
 % =====================================================================
-\section{Giới thiệu}
+\chapter{Giới thiệu}
 
-\subsection{Đặt vấn đề}
+\section{Đặt vấn đề}
 
 Các hệ mật khóa công khai được sử dụng rộng rãi hiện nay như RSA và mật mã trên
 đường cong elliptic (ECC) dựa trên độ khó của bài toán phân tích thừa số nguyên
@@ -299,7 +303,7 @@ chung cho hai thuật toán và được lựa chọn chế độ hoạt động
 với phương án hai lõi riêng biệt, trong khi vẫn hỗ trợ đầy đủ sáu thao tác mật mã
 cần thiết.
 
-\subsection{Mục tiêu đề tài}
+\section{Mục tiêu đề tài}
 
 Mục tiêu tổng quát của đồ án là thiết kế, hiện thực và kiểm chứng một kiến trúc
 phần cứng hợp nhất tăng tốc hai thuật toán mật mã hậu lượng tử Kyber và Dilithium
@@ -322,7 +326,7 @@ trên nền FPGA. Các mục tiêu cụ thể bao gồm:
     Xilinx Kria KV260.
 \end{itemize}
 
-\subsection{Phạm vi và giới hạn}
+\section{Phạm vi và giới hạn}
 
 Phạm vi thực hiện của đồ án được giới hạn như sau:
 
@@ -343,7 +347,7 @@ Phạm vi thực hiện của đồ án được giới hạn như sau:
     động tối đa ($F_{max}$) đang được tiến hành và sẽ được trình bày bổ sung.
 \end{itemize}
 
-\subsection{Bố cục báo cáo}
+\section{Bố cục báo cáo}
 
 Phần còn lại của báo cáo được tổ chức như sau:
 
@@ -360,7 +364,7 @@ Phần còn lại của báo cáo được tổ chức như sau:
     và mã hóa/giải mã, cùng việc tích hợp lõi và driver PYNQ.
     \item \textbf{Chương 5 -- Mô phỏng, kiểm thử và đánh giá:} trình bày phương
     pháp kiểm thử (testbench định hướng và UVM), kết quả mô phỏng chức năng của
-    sáu thao tác, và đánh giá.
+    sáu thao tác, kết quả tổng hợp và triển khai phần cứng, và đánh giá.
     \item \textbf{Chương 6 -- Kết luận:} tổng kết các kết quả đạt được, nêu hạn chế
     và đề xuất hướng phát triển.
 \end{itemize}
@@ -369,9 +373,9 @@ Phần còn lại của báo cáo được tổ chức như sau:
 % =====================================================================
 % CHƯƠNG 2
 % =====================================================================
-\section{Cơ sở lý thuyết}
+\chapter{Cơ sở lý thuyết}
 
-\subsection{Tổng quan về mật mã hậu lượng tử}
+\section{Tổng quan về mật mã hậu lượng tử}
 
 Mật mã hậu lượng tử (Post-Quantum Cryptography -- PQC) là lớp các thuật toán mật mã
 khóa công khai được thiết kế để an toàn trước cả máy tính cổ điển lẫn máy tính lượng
@@ -394,7 +398,7 @@ Kyber, FIPS 203) \cite{fips203} và \textbf{ML-DSA} (dựa trên Dilithium, FIPS
 $R_q = \mathbb{Z}_q[x]/(x^{n}+1)$ với $n = 256$. Chính sự tương đồng về cấu trúc toán
 học này là cơ sở để thiết kế một bộ tăng tốc dùng chung phần cứng cho cả hai thuật toán.
 
-\subsection{Thuật toán ML-KEM (Kyber)}
+\section{Thuật toán ML-KEM (Kyber)}
 
 ML-KEM là một cơ chế đóng gói khóa (Key Encapsulation Mechanism -- KEM) đạt mức an toàn
 IND-CCA2, được xây dựng từ một sơ đồ mã hóa khóa công khai (K-PKE) đạt IND-CPA kết hợp
@@ -448,7 +452,7 @@ $d_u, d_v$   & Số bit nén bản mã           & 10, 4 \\
 \end{tabular}
 \end{table}
 
-\subsection{Thuật toán ML-DSA (Dilithium)}
+\section{Thuật toán ML-DSA (Dilithium)}
 
 ML-DSA là một sơ đồ chữ ký số đạt mức an toàn EUF-CMA, xây dựng theo mô hình
 Fiat--Shamir với cơ chế ``\textit{loại bỏ}'' (Fiat--Shamir with Aborts). Thuật toán cũng
@@ -511,7 +515,7 @@ $\omega$   & Giới hạn số gợi ý (hint)          & 55 \\
 \end{tabular}
 \end{table}
 
-\subsection{Biến đổi NTT và số học đa thức}
+\section{Biến đổi NTT và số học đa thức}
 
 Phép nhân hai đa thức bậc $n$ theo cách trực tiếp có độ phức tạp $O(n^2)$ và là điểm
 nghẽn hiệu năng của cả hai thuật toán. Biến đổi số-lý thuyết (Number-Theoretic Transform
@@ -547,7 +551,7 @@ nêu trên (độ rộng bit, số tầng, kiểu nhân điểm, bảng twiddle)
 tham số hóa trong khối NTT hợp nhất và chọn theo một tín hiệu chế độ, trình bày ở
 Chương~3 và Chương~4.
 
-\subsection{Hàm băm SHA-3/SHAKE và lấy mẫu}
+\section{Hàm băm SHA-3/SHAKE và lấy mẫu}
 
 Cả Kyber và Dilithium đều sử dụng rộng rãi họ hàm băm SHA-3 \cite{fips202}, xây dựng trên
 hoán vị \textbf{Keccak-$f$[1600]} theo cấu trúc bọt biển (sponge). Trong đó hai hàm mở rộng
@@ -602,7 +606,7 @@ Có thể thấy phần lớn chi phí lấy mẫu của cả hai thuật toán 
 Đây là lý do thứ hai (bên cạnh NTT) để thiết kế một \textbf{khối Keccak/SHAKE dùng chung},
 góp phần đáng kể vào mục tiêu tiết kiệm tài nguyên của đồ án.
 
-\subsection{Nền tảng FPGA và giao tiếp AXI4-Lite}
+\section{Nền tảng FPGA và giao tiếp AXI4-Lite}
 
 \textbf{FPGA} (Field-Programmable Gate Array) là mảng cổng logic khả trình, cho phép hiện
 thực các mạch số tùy biến với mức song song cao. Tài nguyên cơ bản gồm bảng tra cứu (LUT)
@@ -639,7 +643,7 @@ kiểm thử trên phần cứng thực.
 \label{fig:pspl-generic}
 \end{figure}
 
-\subsection{Các công trình liên quan}
+\section{Các công trình liên quan}
 
 Các thiết kế phần cứng cho PQC dựa trên lưới đã được nghiên cứu rộng rãi và có thể chia
 thành ba nhóm:
@@ -670,14 +674,14 @@ và các thiết kế Kyber/Dilithium riêng lẻ vào mục Tài liệu tham kh
 % =====================================================================
 % CHƯƠNG 3
 % =====================================================================
-\section{Thiết kế kiến trúc hệ thống}
+\chapter{Thiết kế kiến trúc hệ thống}
 
 Chương này trình bày kiến trúc của bộ tăng tốc hợp nhất: bức tranh tổng thể ở mức
 hệ thống (PS--PL), ý tưởng dùng chung đường dữ liệu cho cả hai thuật toán, giao tiếp
 AXI4-Lite với bản đồ thanh ghi, và tầng điều khiển gồm sáu máy trạng thái. Chi tiết
 hiện thực từng khối sẽ được trình bày ở Chương~4.
 
-\subsection{Kiến trúc tổng thể hệ thống}
+\section{Kiến trúc tổng thể hệ thống}
 
 Hệ thống được tổ chức theo mô hình đồng thiết kế phần cứng--phần mềm trên nền Zynq
 UltraScale+ MPSoC. Phần xử lý (PS, lõi ARM Cortex-A53) đảm nhận điều khiển và trao
@@ -785,7 +789,7 @@ Quy trình thực thi một thao tác, nhìn từ phía PS, diễn ra như sau:
 Trên bo mạch, lớp phần mềm được hiện thực bằng driver PYNQ (\texttt{pqc\_driver.py}): PS
 truy cập bản đồ thanh ghi của lõi qua MMIO từ Python, giúp rút ngắn thời gian kiểm thử.
 
-\subsection{Kiến trúc hợp nhất và đường dữ liệu dùng chung}
+\section{Kiến trúc hợp nhất và đường dữ liệu dùng chung}
 
 Điểm cốt lõi của đồ án là \textbf{toàn bộ sáu thao tác của hai thuật toán cùng chia sẻ
 một đường dữ liệu duy nhất} (\texttt{unified\_top}), thay vì hiện thực hai lõi riêng.
@@ -857,7 +861,7 @@ giao diện bộ nhớ nội bộ nhỏ gọn. Nhờ cấu trúc dùng chung nà
 khối NTT và khối Keccak -- chỉ cần hiện thực \textit{một lần} cho cả KEM lẫn chữ ký, đúng
 với mục tiêu tiết kiệm tài nguyên của đề tài.
 
-\subsection{Giao tiếp AXI4-Lite và sơ đồ thanh ghi}
+\section{Giao tiếp AXI4-Lite và sơ đồ thanh ghi}
 
 Khối \texttt{axi\_lite\_pqc} là một AXI4-Lite slave, cung cấp cho PS một bản đồ thanh ghi
 để nạp dữ liệu, ra lệnh và đọc kết quả. Bảng~\ref{tab:regmap} trình bày bản đồ thanh ghi.
@@ -931,7 +935,7 @@ bộ nhớ đa thức được chia sẻ giữa PS và FSM theo trạng thái \t
 cùng một bộ nhớ vừa là nơi PS trao đổi dữ liệu, vừa là không gian làm việc của phần cứng,
 tránh phải nhân đôi bộ đệm.
 
-\subsection{Khối điều khiển và máy trạng thái}
+\section{Khối điều khiển và máy trạng thái}
 
 Mỗi thao tác được điều khiển bởi một máy trạng thái hữu hạn (FSM) riêng; \texttt{pqc\_top}
 chứa đủ sáu FSM: \texttt{kyber\_keygen\_ctrl}, \texttt{kyber\_encrypt\_ctrl},
@@ -1011,13 +1015,13 @@ hiện thực bên trong từng khối dùng chung được trình bày ở Chư
 % =====================================================================
 % CHƯƠNG 4
 % =====================================================================
-\section{Hiện thực các khối}
+\chapter{Hiện thực các khối}
 
 Chương này trình bày chi tiết hiện thực RTL (Verilog) của từng khối dùng chung đã giới
 thiệu ở Chương~3, theo thứ tự từ khối băm, khối lấy mẫu, khối NTT, đến khối số học/codec,
 và cuối cùng là việc tích hợp toàn lõi cùng driver PYNQ.
 
-\subsection{Khối Keccak/SHAKE}
+\section{Khối Keccak/SHAKE}
 
 Khối băm được tách thành hai phần. \texttt{keccak\_round} hiện thực \textbf{một vòng
 Keccak-$f$[1600] hoàn toàn tổ hợp}, gồm đủ năm bước $\theta, \rho, \pi, \chi, \iota$ trên
@@ -1080,7 +1084,7 @@ lại tiết kiệm tài nguyên rõ rệt.
 \label{fig:keccak}
 \end{figure}
 
-\subsection{Khối lấy mẫu đa thức}
+\section{Khối lấy mẫu đa thức}
 
 Các khối lấy mẫu đều hoạt động theo mô hình \textbf{dòng (streaming)}: chúng tiêu thụ các
 word 32-bit từ cổng vắt của \texttt{keccak\_top}, dùng một thanh ghi dịch để tích lũy bit,
@@ -1148,7 +1152,7 @@ SHAKE128. Đầu ra của các khối lấy mẫu đi qua FIFO hệ số (coeff[
 \label{fig:sampler}
 \end{figure}
 
-\subsection{Khối NTT hợp nhất}
+\section{Khối NTT hợp nhất}
 
 Khối NTT là nơi thể hiện rõ nhất ý tưởng hợp nhất. Nó gồm bốn thành phần:
 \texttt{mont\_mul} (nhân Montgomery), \texttt{butterfly} (đơn vị bướm),
@@ -1222,7 +1226,7 @@ với nhân điểm từng hệ số; hệ số chuẩn hóa cuối INTT cũng k
 \label{fig:nttcore}
 \end{figure}
 
-\subsection{Khối số học đa thức và mã hóa/giải mã}
+\section{Khối số học đa thức và mã hóa/giải mã}
 
 \textbf{ALU đa thức (\texttt{poly\_alu}).} Thực hiện bốn phép theo từng hệ số trên
 \texttt{poly\_ram}: ADD, SUB, COPY, NEG $\bmod\,q$, dùng chung cho cả hai $q$ (chọn bằng
@@ -1288,7 +1292,7 @@ Barrett (hằng $V=20159=\lceil 2^{26}/q\rceil$) cho $d\in\{1,4,5,10,11\}$. Hai 
 \texttt{bit\_pack}/\texttt{bit\_unpack} đảm nhận việc đóng gói hệ số thành chuỗi word
 32-bit và ngược lại, phục vụ trao đổi qua AXI.
 
-\subsection{Tích hợp lõi và driver PYNQ}
+\section{Tích hợp lõi và driver PYNQ}
 
 Module \texttt{unified\_top} nối toàn bộ các khối trên quanh \texttt{poly\_ram}; mỗi FSM
 điều khiển (Chương~3) phát lệnh tới các khối này qua giao diện thống nhất và nhận lại tín
@@ -1309,9 +1313,9 @@ giúp kiểm thử toàn hệ thống từ Jupyter mà không cần viết trìn
 % =====================================================================
 % CHƯƠNG 5
 % =====================================================================
-\section{Mô phỏng, kiểm thử và đánh giá}
+\chapter{Mô phỏng, kiểm thử và đánh giá}
 
-\subsection{Phương pháp kiểm thử}
+\section{Phương pháp kiểm thử}
 \label{sec:pp-kiemthu}
 
 Toàn bộ thiết kế được kiểm thử ở mức mô phỏng chức năng (behavioral simulation)
@@ -1437,7 +1441,7 @@ Hình~\ref{fig:uvmenv}.
 \label{fig:uvmenv}
 \end{figure}
 
-\subsection{Kết quả mô phỏng chức năng}
+\section{Kết quả mô phỏng chức năng}
 \label{sec:kq-mophong}
 
 \paragraph{Kiểm thử mức khối con.}
@@ -1553,7 +1557,88 @@ bao giờ xảy ra. Coverpoint \texttt{op} của \texttt{ntt\_core} được gi�
 Để đóng bin \texttt{nrej.many} (số hệ số bị loại $>50$ trong một lần chạy), một kịch
 thích ``reject nặng'' được bổ sung, tạo $86$ hệ số bị loại trên một lần lấy mẫu.
 
-\subsection{Đánh giá}
+\section{Kết quả tổng hợp và triển khai phần cứng}
+\label{sec:kq-synth}
+
+Lõi tăng tốc \texttt{pqc\_top} (toàn bộ accelerator: đường dữ liệu dùng chung + sáu FSM
++ AXI4-Lite) được tổng hợp và triển khai (synthesis + place \& route) bằng
+\textbf{AMD Vivado 2025.2} cho bo mạch đích Kria KV260 (part
+\texttt{xck26-sfvc784-2LV-c}), với ràng buộc clock mục tiêu $200$~MHz (chu kỳ $5.0$~ns).
+Bảng~\ref{tab:synth} trình bày mức sử dụng tài nguyên \textbf{sau triển khai
+(post-implementation)}.
+
+\begin{table}[H]
+\centering
+\caption{Mức sử dụng tài nguyên của \texttt{pqc\_top} trên KV260 (sau triển khai).}
+\label{tab:synth}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Tài nguyên} & \textbf{Sử dụng} & \textbf{Có sẵn} & \textbf{Tỷ lệ} \\
+\hline
+CLB LUTs               & 62\,795 & 117\,120 & 53.62\% \\
+\hline
+\quad -- LUT as Logic  & 62\,635 & --       & --      \\
+\hline
+\quad -- LUT as Memory & 160     & --       & --      \\
+\hline
+CLB Registers (FF)     & 28\,253 & 234\,240 & 12.06\% \\
+\hline
+DSP48E2                & 25      & 1\,248   & 2.00\%  \\
+\hline
+Block RAM (tile)       & 5.5     & 144      & 3.82\%  \\
+\hline
+CARRY8                 & 179     & 14\,640  & 1.22\%  \\
+\hline
+\end{tabular}
+\end{table}
+
+Một số nhận xét phù hợp với kiến trúc đã trình bày:
+\begin{itemize}
+    \item Thiết kế \textbf{nặng LUT} ($\approx$53.6\%) nhưng \textbf{rất nhẹ DSP}
+    (25/1248) và \textbf{BRAM} (5.5/144). Điều này đến từ việc \texttt{mont\_mul} và
+    \texttt{butterfly} là khối \textit{tổ hợp} (nhiều logic rơi vào LUT) cùng mạng dồn
+    kênh chọn FSM theo \texttt{op\_sel} (riêng F7+F8 mux đã chiếm khoảng $15\,000$ phần
+    tử); bộ nhớ \texttt{poly\_ram} ($32\times256\times23$-bit) chỉ cần khoảng 5--6 khối
+    BRAM.
+    \item Số DSP thấp (25) phản ánh việc chỉ có \textbf{một} đường butterfly dùng chung,
+    xử lý tuần tự (chưa pipeline nhiều làn song song).
+\end{itemize}
+
+Về mặt thời gian, kết quả phân tích timing sau triển khai được tóm tắt ở
+Bảng~\ref{tab:timing}. Với ràng buộc mục tiêu $200$~MHz, thiết kế \textbf{chưa đạt}
+timing (độ trễ âm xấu nhất $\text{WNS}=-12.956$~ns); tần số hoạt động tối đa thực tế đạt
+được là
+\[
+F_{max}=\frac{1000}{5.0-\text{WNS}}=\frac{1000}{5.0+12.956}\approx 55.7~\text{MHz}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Kết quả phân tích timing sau triển khai của \texttt{pqc\_top} trên KV260.}
+\label{tab:timing}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Thông số} & \textbf{Giá trị} \\
+\hline
+Ràng buộc clock mục tiêu          & 200 MHz (5.0 ns) \\
+\hline
+WNS (setup, xấu nhất)             & $-12.956$ ns \\
+\hline
+WHS (hold, xấu nhất)              & $+0.058$ ns \\
+\hline
+Tần số đạt được $F_{max}$         & $\approx 55.7$ MHz \\
+\hline
+\end{tabular}
+\end{table}
+
+Tần số đạt được còn thấp là do \textbf{đường tới hạn tổ hợp dài}: trong kiến trúc hiện
+tại, \texttt{mont\_mul} và \texttt{butterfly} tính toán hoàn toàn bằng logic tổ hợp và
+chưa được chia tầng (pipeline). Đây chính là hướng tối ưu quan trọng nhất ở bước tiếp
+theo: chèn thanh ghi pipeline vào đường butterfly/reduction để rút ngắn đường tới hạn và
+nâng $F_{max}$ (xem Chương~6). Việc đo công suất và so sánh định lượng với các công trình
+liên quan cũng thuộc bước tiếp theo.
+
+\section{Đánh giá}
 \label{sec:danhgia}
 Về mặt chức năng, thiết kế đã được kiểm chứng đầy đủ: cả sáu thao tác của bộ tăng
 tốc hợp nhất Kyber + Dilithium cho kết quả đúng bit-exact so với golden model
@@ -1563,16 +1648,18 @@ ràng buộc và đạt 100\% độ phủ chức năng. Phương pháp kiểm th
 UVM) giúp cân bằng giữa độ tin cậy và công sức phát triển, và trong quá trình đó đã
 phát hiện, sửa được các lỗi tiềm ẩn về tính khả chuyển của thiết kế.
 
-Trong phạm vi đồ án, việc kiểm chứng dừng ở mức mô phỏng chức năng. Bước tổng hợp
-phần cứng thực tế trên Kria KV260 (thu thập LUT/FF/DSP/BRAM, $F_{max}$) và so sánh
-định lượng về diện tích--hiệu năng với các công trình liên quan được xác định là
-hướng phát triển tiếp theo (xem Chương~6).
+Lõi cũng đã được tổng hợp và triển khai (place \& route) trên Vivado cho KV260, cho số
+liệu tài nguyên và tần số sau triển khai (mục~\ref{sec:kq-synth}): chiếm khoảng $53.6\%$
+LUT, rất nhẹ DSP/BRAM, và đạt $F_{max}\approx 55.7$~MHz. Tần số còn thấp do đường tới hạn
+tổ hợp dài (chưa pipeline); việc nâng $F_{max}$ bằng pipeline, đo công suất, chạy thật
+trên bo mạch qua PYNQ, và so sánh định lượng về diện tích--hiệu năng với các công trình
+liên quan được xác định là hướng phát triển tiếp theo (xem Chương~6).
 
 \newpage
 % =====================================================================
 % CHƯƠNG 6
 % =====================================================================
-\section{Kết luận}
+\chapter{Kết luận}
 
 Đồ án đã thiết kế, hiện thực và kiểm chứng một bộ tăng tốc phần cứng \textbf{hợp
 nhất} cho hai thuật toán mật mã hậu lượng tử chuẩn NIST -- Kyber (ML-KEM) và
@@ -1580,7 +1667,7 @@ Dilithium (ML-DSA) -- trên nền FPGA, với trọng tâm là dùng chung đư�
 tiết kiệm tài nguyên. Chương này tổng kết kết quả đạt được, nêu các hạn chế và đề
 xuất hướng phát triển.
 
-\subsection{Kết quả đạt được}
+\section{Kết quả đạt được}
 
 \begin{itemize}
     \item \textbf{Kiến trúc hợp nhất hoàn chỉnh.} Xây dựng một đường dữ liệu dùng
@@ -1605,13 +1692,14 @@ xuất hướng phát triển.
     chuyển của thiết kế.
 \end{itemize}
 
-\subsection{Hạn chế}
+\section{Hạn chế}
 
 \begin{itemize}
-    \item \textbf{Chưa tổng hợp thực tế trên bo mạch.} Thiết kế mới dừng ở mức mô
-    phỏng chức năng; chưa chạy synthesis/implementation trên Kria KV260 nên chưa có
-    số liệu tài nguyên (LUT/FF/DSP/BRAM), tần số hoạt động tối đa ($F_{max}$) và
-    công suất -- do đó cũng chưa thực hiện được so sánh định lượng với các công
+    \item \textbf{Chưa pipeline và chưa chạy thật trên bo mạch.} Lõi đã được tổng hợp
+    và triển khai cho KV260 (có số LUT/FF/DSP/BRAM và $F_{max}\approx 55.7$~MHz), nhưng
+    ở ràng buộc mục tiêu $200$~MHz \textit{chưa đạt} timing do \texttt{mont\_mul}/\texttt{butterfly}
+    còn là logic tổ hợp chưa chia tầng; ngoài ra chưa chạy thật trên KV260 qua PYNQ và
+    chưa đo công suất, nên cũng chưa thực hiện được so sánh định lượng với các công
     trình liên quan.
     \item \textbf{Phạm vi tham số còn hẹp.} Mới hỗ trợ một mức bảo mật cho mỗi
     thuật toán (Kyber-768 và Dilithium-3), chưa mở rộng sang các mức khác.
@@ -1622,7 +1710,7 @@ xuất hướng phát triển.
     bao hai khối tiêu biểu, chưa phủ toàn hệ thống.
 \end{itemize}
 
-\subsection{Hướng phát triển}
+\section{Hướng phát triển}
 
 \begin{itemize}
     \item \textbf{Triển khai thực tế trên KV260.} Chạy tổng hợp và hiện thực trên

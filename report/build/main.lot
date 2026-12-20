@@ -1,0 +1,21 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Tham số của Kyber-768 (ML-KEM-768).}}{5}{table.caption.4}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Tham số của Dilithium-3 (ML-DSA-65).}}{6}{table.caption.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Các khối tính toán dùng chung trong \texttt {unified\_top}.}}{12}{table.caption.9}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Bản đồ thanh ghi AXI4-Lite của lõi tăng tốc.}}{14}{table.caption.11}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Mã hóa trường \texttt {OP\_SEL}.}}{14}{table.caption.12}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Ví dụ cấp phát slot \texttt {poly\_ram} cho FSM \texttt {dil\_sign\_ctrl}.}}{15}{table.caption.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Tham số rate của các hàm trong \texttt {keccak\_top}.}}{17}{table.caption.15}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Các khối lấy mẫu và thuật toán tương ứng.}}{18}{table.caption.17}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Các chế độ của khối làm tròn \texttt {dil\_round}.}}{21}{table.caption.22}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Phân tầng kiểm thử trong đồ án}}{23}{table.caption.24}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Kết quả kiểm thử end-to-end 6 thao tác}}{24}{table.caption.29}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Kết quả hai môi trường UVM mức khối}}{24}{table.caption.31}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Độ phủ chức năng của hai môi trường UVM}}{25}{table.caption.34}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Mức sử dụng tài nguyên của \texttt {pqc\_top} trên KV260 (sau tổng hợp).}}{26}{table.caption.35}%
+\addvspace {10\p@ }

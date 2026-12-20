@@ -1,0 +1,129 @@
+\relax 
+\providecommand \babel@aux [2]{\global \let \babel@toc \@gobbletwo }
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{vietnamese}{}
+\@writefile{toc}{\contentsline {section}{Lời cảm ơn}{i}{Doc-Start}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Tóm tắt}{i}{Doc-Start}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {1}Giới thiệu}{1}{chapter.1}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.2}Mục tiêu đề tài}{2}{section.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.3}Phạm vi và giới hạn}{2}{section.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.4}Bố cục báo cáo}{3}{section.1.4}\protected@file@percent }
+\citation{fips203}
+\citation{fips204}
+\@writefile{toc}{\contentsline {chapter}{\numberline {2}Cơ sở lý thuyết}{4}{chapter.2}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}Tổng quan về mật mã hậu lượng tử}{4}{section.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Thuật toán ML-KEM (Kyber)}{4}{section.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Tham số của Kyber-768 (ML-KEM-768).}}{5}{table.caption.4}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:kyber-params}{{2.1}{5}{Tham số của Kyber-768 (ML-KEM-768)}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Thuật toán ML-DSA (Dilithium)}{5}{section.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Tham số của Dilithium-3 (ML-DSA-65).}}{6}{table.caption.5}\protected@file@percent }
+\newlabel{tab:dil-params}{{2.2}{6}{Tham số của Dilithium-3 (ML-DSA-65)}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Biến đổi NTT và số học đa thức}{6}{section.2.4}\protected@file@percent }
+\citation{fips202}
+\@writefile{toc}{\contentsline {section}{\numberline {2.5}Hàm băm SHA-3/SHAKE và lấy mẫu}{7}{section.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Cấu trúc bọt biển (sponge) của SHA-3/SHAKE: hấp thụ (absorb) và vắt (squeeze) quanh hoán vị Keccak-$f$[1600].}}{7}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:sponge}{{2.1}{7}{Cấu trúc bọt biển (sponge) của SHA-3/SHAKE: hấp thụ (absorb) và vắt (squeeze) quanh hoán vị Keccak-$f$[1600]}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.6}Nền tảng FPGA và giao tiếp AXI4-Lite}{7}{section.2.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Kiến trúc hệ thống PS--PL trên Zynq UltraScale+ MPSoC: PS điều khiển lõi tăng tốc trong PL qua giao tiếp AXI4-Lite.}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:pspl-generic}{{2.2}{8}{Kiến trúc hệ thống PS--PL trên Zynq UltraScale+ MPSoC: PS điều khiển lõi tăng tốc trong PL qua giao tiếp AXI4-Lite}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.7}Các công trình liên quan}{8}{section.2.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Thiết kế kiến trúc hệ thống}{10}{chapter.3}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}Kiến trúc tổng thể hệ thống}{10}{section.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Kiến trúc tổng thể hệ thống trên Zynq UltraScale+ MPSoC (KV260): PS điều khiển qua AXI4-Lite; trong PL, các khối dùng chung (Keccak/SHAKE, NTT hợp nhất, bộ nhớ hệ số, nhân Montgomery) được chia sẻ cho cả Kyber và Dilithium. Quy ước nét: đậm = dùng chung, đứt = riêng Kyber, gạch--chấm = riêng Dilithium, thường = hạ tầng.}}{11}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:arch-overall}{{3.1}{11}{Kiến trúc tổng thể hệ thống trên Zynq UltraScale+ MPSoC (KV260): PS điều khiển qua AXI4-Lite; trong PL, các khối dùng chung (Keccak/SHAKE, NTT hợp nhất, bộ nhớ hệ số, nhân Montgomery) được chia sẻ cho cả Kyber và Dilithium. Quy ước nét: đậm = dùng chung, đứt = riêng Kyber, gạch--chấm = riêng Dilithium, thường = hạ tầng}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Kiến trúc hợp nhất và đường dữ liệu dùng chung}{12}{section.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Các khối tính toán dùng chung trong \texttt  {unified\_top}.}}{12}{table.caption.9}\protected@file@percent }
+\newlabel{tab:shared-blocks}{{3.1}{12}{Các khối tính toán dùng chung trong \texttt {unified\_top}}{table.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Sơ đồ khối đường dữ liệu hợp nhất \texttt  {unified\_top}: các khối dùng chung trao đổi đa thức với bộ nhớ trung tâm \texttt  {poly\_ram}; \texttt  {ntt\_core} truy cập qua cầu \texttt  {ntt\_ram\_bridge}.}}{13}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:unified-dp}{{3.2}{13}{Sơ đồ khối đường dữ liệu hợp nhất \texttt {unified\_top}: các khối dùng chung trao đổi đa thức với bộ nhớ trung tâm \texttt {poly\_ram}; \texttt {ntt\_core} truy cập qua cầu \texttt {ntt\_ram\_bridge}}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Giao tiếp AXI4-Lite và sơ đồ thanh ghi}{13}{section.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Bản đồ thanh ghi AXI4-Lite của lõi tăng tốc.}}{14}{table.caption.11}\protected@file@percent }
+\newlabel{tab:regmap}{{3.2}{14}{Bản đồ thanh ghi AXI4-Lite của lõi tăng tốc}{table.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Mã hóa trường \texttt  {OP\_SEL}.}}{14}{table.caption.12}\protected@file@percent }
+\newlabel{tab:opsel}{{3.3}{14}{Mã hóa trường \texttt {OP\_SEL}}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Khối điều khiển và máy trạng thái}{15}{section.3.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.4}{\ignorespaces Ví dụ cấp phát slot \texttt  {poly\_ram} cho FSM \texttt  {dil\_sign\_ctrl}.}}{15}{table.caption.13}\protected@file@percent }
+\newlabel{tab:slotmap}{{3.4}{15}{Ví dụ cấp phát slot \texttt {poly\_ram} cho FSM \texttt {dil\_sign\_ctrl}}{table.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.3}{\ignorespaces Lược đồ trạng thái rút gọn của FSM \texttt  {dil\_sign\_ctrl}: vòng lặp loại bỏ quay lại pha sinh $y$ khi chữ ký chưa đạt điều kiện chuẩn vô cùng.}}{15}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:sign-fsm}{{3.3}{15}{Lược đồ trạng thái rút gọn của FSM \texttt {dil\_sign\_ctrl}: vòng lặp loại bỏ quay lại pha sinh $y$ khi chữ ký chưa đạt điều kiện chuẩn vô cùng}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Hiện thực các khối}{17}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Khối Keccak/SHAKE}{17}{section.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Tham số rate của các hàm trong \texttt  {keccak\_top}.}}{17}{table.caption.15}\protected@file@percent }
+\newlabel{tab:keccak-rate}{{4.1}{17}{Tham số rate của các hàm trong \texttt {keccak\_top}}{table.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Sơ đồ khối \texttt  {keccak\_top}: hấp thụ dữ liệu vào trạng thái 1600-bit, lặp \texttt  {keccak\_round} 24 vòng cho mỗi lần hoán vị, rồi vắt ra FIFO đầu ra.}}{18}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:keccak}{{4.1}{18}{Sơ đồ khối \texttt {keccak\_top}: hấp thụ dữ liệu vào trạng thái 1600-bit, lặp \texttt {keccak\_round} 24 vòng cho mỗi lần hoán vị, rồi vắt ra FIFO đầu ra}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Khối lấy mẫu đa thức}{18}{section.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Các khối lấy mẫu và thuật toán tương ứng.}}{18}{table.caption.17}\protected@file@percent }
+\newlabel{tab:samplers}{{4.2}{18}{Các khối lấy mẫu và thuật toán tương ứng}{table.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Mô hình dòng (streaming) của các khối lấy mẫu: tiêu thụ word từ SHAKE, tích lũy bit, trích và kiểm tra hệ số rồi ghi qua FIFO vào \texttt  {poly\_ram}.}}{19}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:sampler}{{4.2}{19}{Mô hình dòng (streaming) của các khối lấy mẫu: tiêu thụ word từ SHAKE, tích lũy bit, trích và kiểm tra hệ số rồi ghi qua FIFO vào \texttt {poly\_ram}}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Khối NTT hợp nhất}{19}{section.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Đơn vị bướm (\texttt  {butterfly}) ở chế độ Cooley--Tukey: $a_{out}=a+t$, $b_{out}=a-t$ với $t=\zeta \cdot b$. Chế độ Gentleman--Sande (INTT) dùng chung phần cứng, chỉ đổi toán hạng.}}{19}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:butterfly}{{4.3}{19}{Đơn vị bướm (\texttt {butterfly}) ở chế độ Cooley--Tukey: $a_{out}=a+t$, $b_{out}=a-t$ với $t=\zeta \cdot b$. Chế độ Gentleman--Sande (INTT) dùng chung phần cứng, chỉ đổi toán hạng}{figure.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Sơ đồ khối \texttt  {ntt\_core}: FSM lần lượt đọc cặp hệ số từ bộ nhớ, lấy $\zeta $ từ \texttt  {twiddle\_rom}, tính qua \texttt  {butterfly} rồi ghi kết quả trở lại.}}{20}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:nttcore}{{4.4}{20}{Sơ đồ khối \texttt {ntt\_core}: FSM lần lượt đọc cặp hệ số từ bộ nhớ, lấy $\zeta $ từ \texttt {twiddle\_rom}, tính qua \texttt {butterfly} rồi ghi kết quả trở lại}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Khối số học đa thức và mã hóa/giải mã}{20}{section.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Luồng ba pha (READ/WAIT/WRITE) của \texttt  {poly\_alu} trên BRAM hai cổng: đọc hai toán hạng, tính theo từng hệ số $\bmod  \,q$, rồi ghi về \texttt  {poly\_ram}.}}{20}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:polyalu}{{4.5}{20}{Luồng ba pha (READ/WAIT/WRITE) của \texttt {poly\_alu} trên BRAM hai cổng: đọc hai toán hạng, tính theo từng hệ số $\bmod \,q$, rồi ghi về \texttt {poly\_ram}}{figure.caption.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Các chế độ của khối làm tròn \texttt  {dil\_round}.}}{21}{table.caption.22}\protected@file@percent }
+\newlabel{tab:round-modes}{{4.3}{21}{Các chế độ của khối làm tròn \texttt {dil\_round}}{table.caption.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Tích hợp lõi và driver PYNQ}{21}{section.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Mô phỏng, kiểm thử và đánh giá}{22}{chapter.5}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Phương pháp kiểm thử}{22}{section.5.1}\protected@file@percent }
+\newlabel{sec:pp-kiemthu}{{5.1}{22}{Phương pháp kiểm thử}{section.5.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Luồng kiểm thử theo golden model: vector tham chiếu được sinh từ cài đặt chuẩn pq-crystals (NIST), nạp vào DUT và so khớp bit-exact với giá trị kỳ vọng.}}{22}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:goldenflow}{{5.1}{22}{Luồng kiểm thử theo golden model: vector tham chiếu được sinh từ cài đặt chuẩn pq-crystals (NIST), nạp vào DUT và so khớp bit-exact với giá trị kỳ vọng}{figure.caption.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Phân tầng kiểm thử trong đồ án}}{23}{table.caption.24}\protected@file@percent }
+\newlabel{tab:phantang}{{5.1}{23}{Phân tầng kiểm thử trong đồ án}{table.caption.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{Cơ chế kiểm trong UVM.}{23}{paragraph*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Kiến trúc môi trường UVM: sequence/sequencer/driver tạo kích thích qua interface AXI vào DUT; monitor quan sát rồi cấp cho scoreboard (so với mô hình tham chiếu) và khối thu độ phủ chức năng.}}{23}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:uvmenv}{{5.2}{23}{Kiến trúc môi trường UVM: sequence/sequencer/driver tạo kích thích qua interface AXI vào DUT; monitor quan sát rồi cấp cho scoreboard (so với mô hình tham chiếu) và khối thu độ phủ chức năng}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Kết quả mô phỏng chức năng}{24}{section.5.2}\protected@file@percent }
+\newlabel{sec:kq-mophong}{{5.2}{24}{Kết quả mô phỏng chức năng}{section.5.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Kiểm thử mức khối con.}{24}{paragraph*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiểm thử end-to-end 6 thao tác.}{24}{paragraph*.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces Kết quả kiểm thử end-to-end 6 thao tác}}{24}{table.caption.29}\protected@file@percent }
+\newlabel{tab:6thaotac}{{5.2}{24}{Kết quả kiểm thử end-to-end 6 thao tác}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {paragraph}{Kiểm thử UVM mức khối.}{24}{paragraph*.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.3}{\ignorespaces Kết quả hai môi trường UVM mức khối}}{24}{table.caption.31}\protected@file@percent }
+\newlabel{tab:uvm}{{5.3}{24}{Kết quả hai môi trường UVM mức khối}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lỗi phát hiện trong quá trình kiểm thử.}{24}{paragraph*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Độ phủ chức năng (functional coverage).}{25}{paragraph*.33}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.4}{\ignorespaces Độ phủ chức năng của hai môi trường UVM}}{25}{table.caption.34}\protected@file@percent }
+\newlabel{tab:coverage}{{5.4}{25}{Độ phủ chức năng của hai môi trường UVM}{table.caption.34}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Kết quả tổng hợp phần cứng}{25}{section.5.3}\protected@file@percent }
+\newlabel{sec:kq-synth}{{5.3}{25}{Kết quả tổng hợp phần cứng}{section.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.5}{\ignorespaces Mức sử dụng tài nguyên của \texttt  {pqc\_top} trên KV260 (sau tổng hợp).}}{26}{table.caption.35}\protected@file@percent }
+\newlabel{tab:synth}{{5.5}{26}{Mức sử dụng tài nguyên của \texttt {pqc\_top} trên KV260 (sau tổng hợp)}{table.caption.35}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Đánh giá}{26}{section.5.4}\protected@file@percent }
+\newlabel{sec:danhgia}{{5.4}{26}{Đánh giá}{section.5.4}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Kết luận}{27}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Kết quả đạt được}{27}{section.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Hạn chế}{27}{section.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Hướng phát triển}{28}{section.6.3}\protected@file@percent }
+\bibcite{fips203}{1}
+\bibcite{fips204}{2}
+\bibcite{fips202}{3}
+\@writefile{toc}{\contentsline {section}{Tài liệu tham khảo}{29}{section.6.3}\protected@file@percent }
+\newlabel{LastPage}{{6.3}{29}{Hướng phát triển}{page.29}{}}
+\gdef\lastpage@lastpage{29}
+\gdef\lastpage@lastpageHy{29}
+\gdef \@abspage@last{36}

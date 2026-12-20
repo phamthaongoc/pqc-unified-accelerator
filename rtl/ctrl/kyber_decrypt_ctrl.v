@@ -117,34 +117,26 @@ module kyber_decrypt_ctrl (
     reg started;
 
     // ================================================================
-    // One-pulse control outputs
+    // Main FSM (gop ca reset + tu xoa xung 1 chu ky cho brg/ntt/alu_start;
+    // truoc bi tach ra 1 khoi always rieng -> multi-driven, da gop lai)
     // ================================================================
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
+            state     <= S_IDLE;
+            busy      <= 1'b0;
+            done      <= 1'b0;
+            started   <= 1'b0;
+            idx_i     <= 2'd0;
+            idx_j     <= 2'd0;
             brg_start <= 1'b0;
             ntt_start <= 1'b0;
             alu_start <= 1'b0;
         end else begin
+            // Clear single-cycle pulses (cac case ben duoi se de len khi can)
+            if (done) done <= 1'b0;
             if (brg_start) brg_start <= 1'b0;
             if (ntt_start) ntt_start <= 1'b0;
             if (alu_start) alu_start <= 1'b0;
-        end
-    end
-
-    // ================================================================
-    // Main FSM
-    // ================================================================
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            state   <= S_IDLE;
-            busy    <= 1'b0;
-            done    <= 1'b0;
-            started <= 1'b0;
-            idx_i   <= 2'd0;
-            idx_j   <= 2'd0;
-        end else begin
-            // Clear single-cycle pulses
-            if (done) done <= 1'b0;
 
             case (state)
 

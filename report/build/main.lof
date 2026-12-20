@@ -1,0 +1,19 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Cấu trúc bọt biển (sponge) của SHA-3/SHAKE: hấp thụ (absorb) và vắt (squeeze) quanh hoán vị Keccak-$f$[1600].}}{7}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Kiến trúc hệ thống PS--PL trên Zynq UltraScale+ MPSoC: PS điều khiển lõi tăng tốc trong PL qua giao tiếp AXI4-Lite.}}{8}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Kiến trúc tổng thể hệ thống trên Zynq UltraScale+ MPSoC (KV260): PS điều khiển qua AXI4-Lite; trong PL, các khối dùng chung (Keccak/SHAKE, NTT hợp nhất, bộ nhớ hệ số, nhân Montgomery) được chia sẻ cho cả Kyber và Dilithium. Quy ước nét: đậm = dùng chung, đứt = riêng Kyber, gạch--chấm = riêng Dilithium, thường = hạ tầng.}}{11}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Sơ đồ khối đường dữ liệu hợp nhất \texttt {unified\_top}: các khối dùng chung trao đổi đa thức với bộ nhớ trung tâm \texttt {poly\_ram}; \texttt {ntt\_core} truy cập qua cầu \texttt {ntt\_ram\_bridge}.}}{13}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Lược đồ trạng thái rút gọn của FSM \texttt {dil\_sign\_ctrl}: vòng lặp loại bỏ quay lại pha sinh $y$ khi chữ ký chưa đạt điều kiện chuẩn vô cùng.}}{15}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Sơ đồ khối \texttt {keccak\_top}: hấp thụ dữ liệu vào trạng thái 1600-bit, lặp \texttt {keccak\_round} 24 vòng cho mỗi lần hoán vị, rồi vắt ra FIFO đầu ra.}}{18}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Mô hình dòng (streaming) của các khối lấy mẫu: tiêu thụ word từ SHAKE, tích lũy bit, trích và kiểm tra hệ số rồi ghi qua FIFO vào \texttt {poly\_ram}.}}{19}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Đơn vị bướm (\texttt {butterfly}) ở chế độ Cooley--Tukey: $a_{out}=a+t$, $b_{out}=a-t$ với $t=\zeta \cdot b$. Chế độ Gentleman--Sande (INTT) dùng chung phần cứng, chỉ đổi toán hạng.}}{19}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Sơ đồ khối \texttt {ntt\_core}: FSM lần lượt đọc cặp hệ số từ bộ nhớ, lấy $\zeta $ từ \texttt {twiddle\_rom}, tính qua \texttt {butterfly} rồi ghi kết quả trở lại.}}{20}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Luồng ba pha (READ/WAIT/WRITE) của \texttt {poly\_alu} trên BRAM hai cổng: đọc hai toán hạng, tính theo từng hệ số $\bmod \,q$, rồi ghi về \texttt {poly\_ram}.}}{20}{figure.caption.21}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Luồng kiểm thử theo golden model: vector tham chiếu được sinh từ cài đặt chuẩn pq-crystals (NIST), nạp vào DUT và so khớp bit-exact với giá trị kỳ vọng.}}{22}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Kiến trúc môi trường UVM: sequence/sequencer/driver tạo kích thích qua interface AXI vào DUT; monitor quan sát rồi cấp cho scoreboard (so với mô hình tham chiếu) và khối thu độ phủ chức năng.}}{23}{figure.caption.26}%
+\addvspace {10\p@ }
